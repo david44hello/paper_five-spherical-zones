@@ -1,0 +1,1162 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,tikz,placeins}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={The spherical zone-inradius conjecture holds for a four-parameter family of five zones},pdfauthor={Dave Goel}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheoremstyle{discussion}{7pt plus 1pt minus 1pt}{6pt plus 1pt minus 1pt}{\itshape}{}{\bfseries}{}{\newline}{}
+\theoremstyle{discussion}
+\newtheorem{openquestion}[theorem]{Open Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[Five spherical zones of rank four]{The spherical zone--inradius conjecture holds for a four-parameter family of five zones}
+\author{Dave Goel}
+\date{}
+\subjclass[2020]{Primary 52C17, 52C35}
+\keywords{spherical zone, inradius, spherical covering, interval arithmetic}
+\begin{document}
+\maketitle
+\begin{center}
+\vspace{-.8\baselineskip}
+\footnotesize First version: December 11, 2026. This version: December 11, 2026.
+\end{center}
+\begin{abstract}
+The spherical zone--inradius conjecture asks whether the total angular width
+of equatorial bands plus the inradii of all uncovered components is at
+least a half-turn. We prove the bound for a four-parameter family of five zones leaving six gaps. The poles span four dimensions and every four are independent. Removing only the interiors of the zones leaves ten additional antipodal pairs of isolated points, the maximum possible in this setting. We classify these arrangements by two real parameters and the shape of an acute triangle, then prove the inequality using explicit inscribed balls and rigorous interval bounds.
+\end{abstract}
+
+\section{Introduction}
+Five equatorial bands can leave six gaps on a sphere. In our family, removing only the band interiors leaves the closures of the six gaps and ten antipodal pairs of isolated points.
+These contacts determine the geometry of the gaps that remain. We use
+them to prove the spherical zone--inradius inequality for the entire
+family, allowing unequal band widths.
+
+On the unit sphere $S^{d-1}\subset\mathbb R^d$, the closed \emph{zone}
+with unit pole $u_i$ and angular half-width $\beta_i$ is
+\[
+ Z_i=\{x\in S^{d-1}:|u_i\cdot x|\le\sin\beta_i\}.
+\]
+Choose one side of each zone by specifying signs $\epsilon_i=\pm1$.
+The corresponding \emph{cell} consists of the points satisfying
+$\epsilon_i u_i\cdot x>\sin\beta_i$ for every $i$.
+When nonempty it is connected, since normalizing a convex combination
+of two of its points preserves all the strict inequalities.
+The nonempty cells are therefore the components of the complement.
+Simultaneous reversal of the signs pairs each cell with its antipode.
+
+We call a sign pair \emph{live} if its strict inequalities have a solution,
+\emph{tangent} if only the weak inequalities have a solution, and
+\emph{absent} otherwise. The inradius of a live cell is the supremum of
+the radii of the open spherical balls it contains.
+
+\begin{theorem}\label{thm:main}
+Let five zones have half-widths $0<\beta_i<\pi/2$. Suppose their poles
+have rank four and every four are linearly independent. Of the sixteen
+antipodal sign pairs, suppose three are live and ten are tangent.
+If $r_1,r_2,r_3$ are the inradii of the three live pairs, then
+\begin{equation}\label{eq:main}
+ \sum_{i=1}^5\beta_i+r_1+r_2+r_3\ge\pi/2 .
+\end{equation}
+\end{theorem}
+
+Doubling \eqref{eq:main} gives the full widths plus all six inradii. We call the general assertion the \emph{spherical zone--inradius conjecture}. Polyanskii~\cite[p.~5]{P} attributes it to Maxim Didid. We follow Bezdek and L\'angi~\cite[\S2.3, Conjecture~2]{BL}.\footnote{Conjecture~8 in the March 2021 preprint~\cite{P} counts full widths and all component inradii and prints $2\pi$. One zone of half-width $\beta$ leaves two caps of radius $\pi/2-\beta$, so the sharp proposed bound is $\pi$.} For coverings this is the zone theorem of Jiang and Polyanskii~\cite{JP}. The companion preprint~\cite[Theorem~1.1]{A} settles up to four zones and any number leaving at most two live pairs. Theorem~\ref{thm:main} treats the next value of both counts under the stated rank and contact hypotheses. The unrestricted five-zone problem remains open.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+    every node/.style={inner sep=1.6pt},line join=round]
+  \definecolor{established}{HTML}{D8EEDB}
+  \definecolor{proved}{HTML}{186443}
+  \definecolor{openarea}{HTML}{DADADA}
+  \definecolor{excluded}{HTML}{F8DAD7}
+  \node[font=\small\bfseries] at (0,6.20) {The zone--inradius inequality for five zones};
+  \node at (-3.73,5.57) {Antipodal pairs of gaps};
+  \fill[established] (-1.45,5.27) rectangle (.80,5.87);
+  \fill[openarea] (.80,5.27) rectangle (5.30,5.87);
+  \fill[pattern=north east lines,pattern color=black!25]
+        (.80,5.27) rectangle (5.30,5.87);
+  \draw[black!65] (-1.45,5.27) rectangle (5.30,5.87);
+  \draw[very thick] (.80,5.27) rectangle (3.05,5.87);
+  \node at (-.325,5.57) {$0,1,2$};
+  \node at (1.925,5.57) {$\mathbf{3}$};
+  \node at (4.175,5.57) {$4+$};
+  \draw[->,thick] (1.925,5.27) -- (1.925,4.98);
+  \node[align=center] at (0,4.53)
+    {\textbf{Rank four} with every four poles independent and \textbf{ten tangent sign pairs}\\
+     Similar acute contact triangles with circumradii $R_+,R,R$ where $R_+>R$};
+  \foreach \shift/\heading in {-3.18/Before,3.18/After}{
+    \begin{scope}[xshift=\shift cm]
+      \node[font=\small\bfseries] at (0,3.54) {\heading};
+      \begin{scope}[shift={(-2.03,.70)},x=8.88cm,y=2.15cm]
+        \def\domainshape{(0,0) -- plot[domain=0:.5,samples=65]
+          (\x,{(1-2*\x)/(1+2*\x)}) -- (.5,0) -- cycle}
+        \fill[excluded] (0,0) rectangle (.5,1);
+        \fill[pattern=dots,pattern color=black!27] (0,0) rectangle (.5,1);
+        \ifdim\shift pt<0pt
+          \fill[openarea] \domainshape;
+          \fill[pattern=north east lines,pattern color=black!34] \domainshape;
+        \else
+          \fill[proved] \domainshape;
+        \fi
+        \draw[black!50] (0,1) -- (.5,1) -- (.5,0);
+        \draw[thick] plot[domain=0:.5,samples=65] (\x,{(1-2*\x)/(1+2*\x)});
+        \draw[->] (0,0) -- (.54,0);
+        \draw[->] (0,0) -- (0,1.10);
+        \node[left] at (0,1) {$1$};
+        \node[left=2pt] at (0,0) {$0$};
+        \node[below=1pt] at (0,0) {$1$};
+        \node[below] at (.5,0) {$2$};
+        \node[below] at (.25,-.005) {Ratio of radii $R_+/R$};
+        \node[rotate=90] at (-.077,.5) {Squared radius $R^2$};
+        \node at (.346,.785) {$R^2=2R/R_+-1$};
+        \draw[black!75] (.285,.675) -- (.244,{(1-2*.244)/(1+2*.244)});
+        \ifdim\shift pt<0pt
+          \node[font=\footnotesize\bfseries,align=center] at (.129,.251) {Open in\\general};
+        \else
+          \node[font=\footnotesize\bfseries,text=white] at (.102,.265) {Proved};
+        \fi
+      \end{scope}
+    \end{scope}
+  }
+  \filldraw[fill=established,draw=black!55] (-5.5,-.41) rectangle ++(.32,.26);
+  \node[right] at (-5.1,-.28) {Known};
+  \fill[proved] (-3.18,-.41) rectangle ++(.32,.26);
+  \node[right] at (-2.78,-.28) {Proved here};
+  \filldraw[fill=openarea,draw=black!55] (-.08,-.41) rectangle ++(.32,.26);
+  \fill[pattern=north east lines,pattern color=black!36] (-.08,-.41) rectangle ++(.32,.26);
+  \node[right] at (.32,-.28) {Open in general};
+  \filldraw[fill=excluded,draw=black!55] (3.72,-.41) rectangle ++(.32,.26);
+  \fill[pattern=dots,pattern color=black!27] (3.72,-.41) rectangle ++(.32,.26);
+  \node[right] at (4.12,-.28) {Outside domain};
+\end{tikzpicture}
+\space\caption{The general three-pair case remains open. In the indicated family nine contacts form three similar acute triangles of Euclidean circumradii $R_+,R,R$. For every shape we prove the inequality for $1<R_+/R<2$ and $0<R^2\le 2R/R_+-1$, including the curved boundary.}\label{fig:scope}
+\end{figure}
+
+\begin{table}[!ht]
+\caption{The previously established cases and the new rank-four case.}
+\label{tab:scope}
+\centering
+\begin{tabular}{@{}p{.455\linewidth}@{\hspace{.05\linewidth}}p{.49\linewidth}@{}}
+\toprule
+\textbf{Before} \cite[Theorem~1.1]{A} & \textbf{After (this paper)}\\
+\midrule
+In $d\ge2$, at most four zones, or any number leaving at most two antipodal pairs of gaps.
+&
+In $d\ge4$, five zones of rank four with every four poles independent, three live pairs and ten tangent pairs.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{The role of the contacts}
+Among five-zone arrangements of rank four with every four poles independent and three live sign pairs, ten is the largest possible number of tangent pairs (see the proof of Lemma~\ref{lem:path}). At this maximum the positions of the three absent pairs are forced.
+Choose one point from each pair of contacts as in Section~\ref{sec:class}. Nine of the resulting points form triangles in three parallel planes. The three triangles have a common shape. The tenth contact fixes the separation of their planes once the two circumradii are known. Section~\ref{sec:class} recovers every pole and half-width from this description.
+
+The family contains sequences approaching equality (Section~\ref{sec:discussion}). Its contact hypotheses are substantial. Five labelled unit poles spanning four dimensions have $5\cdot3-6=9$ degrees of freedom up to rotation, before choosing five half-widths. Our four parameters describe only the maximal-contact family. We make no reduction of arbitrary arrangements to this case. Section~\ref{sec:comparison} applies the four-zone theorem of~\cite{A} on a three-dimensional section.
+
+In Figure~\ref{fig:scope} and Table~\ref{tab:scope} we count one gap per antipodal pair. Put $B=\sum_{i=1}^5\beta_i$, $L=\pi/2-B$ and $\Phi=B+r_1+r_2+r_3$. Only $L>0$ requires work. We need balls in distinct antipodal pairs whose radii sum to at least $L$. The test for an open ball of radius $r>0$ with unit center $x$ is
+\begin{equation}\label{eq:test}
+ \epsilon_i u_i\cdot x\ge\sin(\beta_i+r),\qquad
+ \beta_i+r\le\pi/2\qquad(1\le i\le5).
+\end{equation}
+Indeed $\arcsin(\epsilon_i u_i\cdot x)$ is the signed latitude from the equator on side $\epsilon_i$.
+
+\clearpage
+\section{How the ten contacts determine the zones}\label{sec:class}
+By \eqref{eq:test}, the signed clearance for a choice of signs is
+\[
+ \max_{x\in S^{d-1}}\min_i\bigl\{\arcsin(\epsilon_i u_i\cdot x)-\beta_i\bigr\}.
+\]
+The maximum exists by compactness and its positive part is the cell's contribution. Projection to the pole span followed by normalization can only increase positive signed scalar products. This preserves the contributions and the three types of sign pairs, so we work on $S^3$.
+
+Scale the poles to $v_i=u_i/\sin\beta_i$. We call $v_i\cdot x$ the \emph{scaled reading} on wall $i$. The threshold is one. For a tangent pair the weak inequalities have just one witness for each orientation, as the next proof shows. Since the half-widths are positive, this point is isolated from all other sign choices. In a live pair every weak witness is a limit of strict witnesses, by normalized interpolation with a strict witness. The unique linear dependence has no zero coefficient, since every four poles are independent. Orient the poles so that
+\[
+ \sum_i p_i v_i=0,\qquad p_i>0,\qquad \sum_i p_i=1.
+\]
+Use the representative of a sign pair with at most two minus signs. Denote the all-positive pair by $Z$, a single minus by $B_i$ and two minuses by $C_{ij}$. We call $Z$ the root. Positive dependence excludes it even with weak inequalities.
+
+\begin{lemma}\label{lem:path}
+Under the hypotheses of Theorem~\ref{thm:main}, up to relabelling the absent pairs are $B_1,Z,B_2$ and the live pairs are $C_{34},C_{35},C_{45}$.
+\end{lemma}
+\begin{proof}
+A signed system is feasible with weak inequalities exactly when the distance from zero to the convex hull of its signed scaled poles is at least one. In one direction, a unit vector satisfying the weak inequalities has scalar product at least one with every point of the hull. In the other, projecting zero to the hull gives a nearest point $y$ satisfying $y\cdot v\ge |y|^2$ throughout the hull. Thus $y/|y|$ supplies the witness, with strict inequalities if $|y|>1$. A tangent pair thus has distance one and unique witness $y$, by equality in Cauchy--Schwarz. Its nearest point lies on an exposed face of dimension at most three. By Carath\'eodory's theorem it is a convex combination of at most four active signed poles. Flipping any omitted sign gives an absent sign. Any unit vector satisfying the new weak inequalities must have scalar product at least one with the same unit combination, hence must equal the original witness, which violates the flipped constraint. In particular a tangent pair with only one absent neighbor has all four walls other than the flipped wall tight. 
+
+For any absent pair other than $Z$, the inequalities with threshold zero have a strict solution. Indeed the image of $x\mapsto(v_i\cdot x)_i$ is the hyperplane perpendicular to $p$ and this hyperplane meets each mixed open orthant. Thus the signed convex hull omits zero. A nearest point of norm less than one again uses at most four poles, giving an absent neighbor by flipping an omitted wall.
+
+Join two sign pairs if they differ by flipping one sign. This graph has 16 vertices. A vertex together with its neighbors forms a set of six vertices, its closed neighborhood. Any two distinct closed neighborhoods meet in exactly two vertices. For distance one the common vertices are the endpoints, and for distance two they are the two one-flip intermediates. These are the only distances, since opposite signs are identified. This count explains the hypothesis of ten tangent pairs. With three live pairs, all thirteen other vertices lie in the closed neighborhoods of the absent pairs, by the omitted-sign argument. Two neighborhoods contain only ten vertices in total, so at least three pairs are absent and at most ten are tangent. In our case exactly three pairs are absent. By inclusion--exclusion the union of their closed neighborhoods has size $3\cdot6-3\cdot2=12$ plus the size of the triple intersection. Hence this intersection is nonempty. Each nonroot absent sign has an absent neighbor. The graph has no triangles. If the root were isolated, the other two absent signs would be adjacent. Their common closed neighbors would be precisely those two signs. Neither could be in the root neighborhood. Thus the three absent signs form a path.
+
+If the root were its endpoint, relabel the path $Z,B_1,C_{12}$. The pairs $C_{2h}$ for $h=3,4,5$ have no absent neighbor and must be the three live pairs. Let $\mathcal K=\{3,4,5\}$. For each $h\in \mathcal K$, the singleton $B_h$ and the doubleton indexed by $\mathcal K\setminus\{h\}$ each have a single absent neighbor, reached by flipping $h$. For the doubleton this gives three minuses on $\mathcal K$, equivalent by reversal to $C_{12}$.
+
+Their six unit witnesses lie in the plane $v_1\cdot x=v_2\cdot x=1$. Write $y_h=v_h\cdot x$ on that plane. These coordinates identify it affinely with $\sum_{h\in\mathcal K} p_h y_h=-(p_1+p_2)$. The first three witnesses form the triangle of pairwise intersections $y_j=y_k=1$, and the other three form its counterpart $y_j=y_k=-1$. These are homothetic about the point with all $y_h=-b$, where $b=(p_1+p_2)/\sum_{h\in\mathcal K} p_h>0$, with ratio $(b-1)/(b+1)$. If $b=1$ the latter triangle collapses, contradicting the distinct signs. Otherwise the triangles have different positive circumradii, although each has its three vertices on the same circle cut by the unit sphere. This excludes the endpoint. In the centered path $B_1,Z,B_2$, the three doubletons on $\mathcal K$ have no absent neighbor and exhaust the live pairs.
+\end{proof}
+
+\subsection{Three parallel triangles}
+The absent pairs identify walls 1 and 2. We call these walls distinguished and the other three horizontal. Fixing the first two readings groups nine contacts into triples as in Figure~\ref{fig:sections}. Keep $\mathcal K=\{3,4,5\}$. In the three sections where the distinguished readings are $(1,1),(-1,1),(1,-1)$ the tangent pairs are, respectively,
+\[
+ B_h,\quad C_{1h},\quad C_{2h}\qquad(h\in \mathcal K).
+\]
+Each has just one absent neighbor, reached by flipping $h$. Thus the other four readings are fixed by the proof of Lemma~\ref{lem:path}.
+
+Write $\mathcal E=\operatorname{span}(v_1,v_2)$, $\mathcal V=\mathcal E^\perp$ in the rank-four span and $x_{\sigma\tau}=\sigma b_1+\tau b_2$ for the point of $\mathcal E$ with distinguished readings $(\sigma,\tau)$. Here $v_i\cdot b_j=\delta_{ij}$ for $i,j\in\{1,2\}$. Let $a_i=p_i/\sum_{h\in\mathcal K} p_h$ for $i=1,2$. At each of $(1,1),(-1,1),(1,-1)$ there are three distinct tangent witnesses $x_{\sigma\tau}+\zeta_h$, $\zeta_h\in \mathcal V$. The readings on $\mathcal K\setminus\{h\}$ equal one.
+
+Write $w_h=\operatorname{proj}_{\mathcal V} v_h$. Every two $w_h$ are independent, and $\sum_{h\in\mathcal K} p_h w_h=0$. Thus $w_h\cdot z\le1$ defines a nondegenerate triangle containing zero in its interior. The pairwise intersections of the section lines $w_h\cdot z=1-v_h\cdot x_{\sigma\tau}$ are its translated homothetic copy with factor $\rho=1+a_1\sigma+a_2\tau$. Indeed, the three line offsets minus $\rho$ have zero $p$-weighted sum, so are the readings of a unique translation in $\mathcal V$, affine in $(\sigma,\tau)$. 
+
+Translate the reference circumcenter after multiplying it by $\rho$. The result depends affinely on the two readings. In each of the three sections the vertices are distinct, hence $\rho\ne0$ and the result is the section circumcenter. At the three listed sections it equals zero, since the vertices lie on the circle $|z|^2=1-|x_{\sigma\tau}|^2$. The three pairs of readings are noncollinear. The affine circumcenter is identically zero. At $(0,0)$ the translation vanishes, hence the reference circumcenter is zero and all translations vanish. Consequently $v_h\cdot x_{\sigma\tau}=-a_1\sigma-a_2\tau$.
+
+Write $R$ for the reference circumradius. Subtract the two opposite-sign section norm equations from the positive section equation $|x_{11}|^2+R^2(1+a_1+a_2)^2=1$. This gives $b_1\cdot b_2=-R^2a_1(1+a_2)=-R^2a_2(1+a_1)$, so $a_1=a_2=\alpha$. Thus the two mixed sections have circumradius $R$, while the first has $R_+=(1+2\alpha)R$. In Figure~\ref{fig:scope} the horizontal coordinate is $R_+/R=1+2\alpha$ and the vertical one is $R^2=t$. In particular $v_h=w_h-\alpha(v_1+v_2)$. Put $H_0=|v_1+v_2|$ and $e_0=(v_1+v_2)/H_0$. Choose a perpendicular unit vector $e_1\in\mathcal E$. After interchanging the distinguished poles if necessary,
+\[
+ v_1=(1/2+\delta)H_0e_0+H e_1,\qquad
+ v_2=(1/2-\delta)H_0e_0-H e_1,\qquad H>0,\quad 0\le\delta<1/2 .
+\]
+Indeed $b_1\cdot b_2<0$ implies $v_1\cdot v_2>0$, so both longitudinal coefficients are positive. Solving for the two coordinates of $x_{\sigma\tau}$ gives $((\sigma+\tau)/H_0, ((\sigma-\tau)/2-\delta(\sigma+\tau))/H)$. Hence the section equations give
+\[
+ H^{-2}=1-t,\qquad
+ 4/H_0^2+4\delta^2(1-t)+(1+2\alpha)^2t=1.
+\]
+
+\subsection{The tenth contact}
+Orient $C_{12}$ with both distinguished signs positive and the three horizontal signs negative. Averaging the horizontal inequalities with weights $p_h$ gives $T=\sigma+\tau\ge1/\alpha$. Conversely, a zero horizontal component meets these three inequalities at any such $T$. If $\alpha\ge1/2$, the point $x_{11}$ would satisfy all five at norm less than one. Normalization would give a live pair. Thus $0<\alpha<1/2$.
+
+At the contact the horizontal component vanishes, since removing a nonzero component would again yield a feasible vector of norm less than one. Also $T=1/\alpha$. Indeed if it were larger, all horizontal inequalities would be slack. Each horizontal sign must occur in every convex combination certifying tangency, since flipping it gives a live pair. This is impossible for a slack wall.
+
+At fixed $T\ge 1/\alpha$ the unconstrained minimizing split is $\tau=(1/2-\delta)T$. The restriction $1\le\tau\le T-1$ may force us to replace this by 1. Hence the minimum squared norm is
+\begin{equation}\label{eq:tenth}
+ f(T)=T^2/H_0^2+(1-t)\max\{0,1-(1/2-\delta)T\}^2 .
+\end{equation}
+The equation $f(1/\alpha)=1$ becomes
+\[
+ \alpha^2=H_0^{-2}+(1-t)\max\{0,\delta-1/2+\alpha\}^2 .
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+    every node/.style={inner sep=1.2pt},line join=round]
+  \definecolor{contact}{HTML}{13583F}
+  \definecolor{sectionfill}{HTML}{E0F1E6}
+  \node[font=\small\bfseries] at (3.31,2.52) {Nine contacts in three parallel sections};
+  \node[font=\small\bfseries] at (9.95,2.52) {Tenth contact};
+  \foreach \offset/\radius/\reading/\topname/\leftname/\rightname in {
+      0/1.24/{(+1,+1)}/{B_3}/{B_4}/{B_5},
+      3.35/.93/{(-1,+1)}/{C_{13}}/{C_{14}}/{C_{15}},
+      6.70/.93/{(+1,-1)}/{C_{23}}/{C_{24}}/{C_{25}}}{
+    \begin{scope}[xshift=\offset cm]
+      \node at (0,1.94) {$\reading$};
+      \draw[black!65] (0,0) circle[radius=\radius cm];
+      \coordinate (top) at (90:\radius);
+      \coordinate (lowerleft) at (210:\radius);
+      \coordinate (lowerright) at (310:\radius);
+      \filldraw[fill=sectionfill,draw=contact,thick]
+        (top) -- (lowerleft) -- (lowerright) -- cycle;
+      \draw[black!55,dashed] (0,0) -- (top);
+      \fill (0,0) circle[radius=1.1pt];
+      \foreach \vertex in {top,lowerleft,lowerright}
+        \fill[contact] (\vertex) circle[radius=1.9pt];
+      \node[above=1pt] at (top) {$\topname$};
+      \node[below left=2pt] at (lowerleft) {$\leftname$};
+      \node[below right=2pt] at (lowerright) {$\rightname$};
+    \end{scope}
+  }
+  \node at (0,-1.67) {$R_{++}=(1+2\alpha)\sqrt t$};
+  \node at (3.35,-1.67) {$R_{-+}=\sqrt t$};
+  \node at (6.70,-1.67) {$R_{+-}=\sqrt t$};
+  \draw[black!30] (8.24,-1.86) -- (8.24,2.18);
+  \begin{scope}[shift={(9.37,-.56)},x=.525cm,y=.525cm]
+    \draw[->] (-1.53,0) -- (4.42,0) node[right] {$\sigma$};
+    \draw[->] (0,-1.45) -- (0,4.32) node[above] {$\tau$};
+    \draw[black!50,dashed] (-1,0) -- (-1,1) -- (1,1) -- (1,-1) -- (0,-1);
+    \draw[black!50,dashed] (0,3) -- (3,3) -- (3,0);
+    \foreach \sx/\sy in {-1/1,1/1,1/-1}
+      \draw[thick,fill=white] (\sx,\sy) circle[radius=1.8pt];
+    \node[below] at (-1,0) {$-1$};
+    \node[below right] at (1,0) {$1$};
+    \node[below] at (3,0) {$3$};
+    \node[above left] at (0,1) {$1$};
+    \node[left] at (0,-1) {$-1$};
+    \node[left] at (0,3) {$3$};
+    \draw[contact,thick] (2.05,3.95) -- (3.95,2.05);
+    \fill[contact] (3,3) circle[radius=2.1pt] node[above right=1pt] {$C_{12}$};
+  \end{scope}
+  \node at (9.95,-1.67) {$\sigma+\tau=1/\alpha$};
+\end{tikzpicture}
+\space\caption{The ten contacts for $\alpha=1/6$ and $t=t_m=1/2$. The nine vertices in the first three panels are shown at a common scale in the horizontal plane. The open markers at right locate these sections in the plane of readings. The tenth contact $C_{12}$ has readings $(3,3)$ and zero horizontal component in this example.}\label{fig:sections}
+\end{figure}
+
+\FloatBarrier
+\begin{proposition}\label{prop:params}
+Up to isometries and labelling, the family of Theorem~\ref{thm:main} is parametrized by an acute triangle up to similarity and two numbers
+\[
+ 0<\alpha<1/2,\qquad 0<t\le t_m=\frac{1-2\alpha}{1+2\alpha}.
+\]
+Put $e=1-2\alpha$, $t_j=e/2$, $C=e(4-e)$, $s=\sqrt t$ and $H=(1-t)^{-1/2}$. The distinguished poles are determined by
+\begin{equation}\label{eq:branches}
+\begin{array}{c|cc}
+ & H_0^{-2}&\delta\\[2pt]\hline
+ \text{clipped }(0<t\le t_j)&
+ \dfrac{\alpha^2 t(C-4t)}{e^2(1-t)}
+ &\dfrac12-\dfrac{\alpha(1+2\alpha)t}{e(1-t)}\\[8pt]
+ \text{interior }(t_j\le t\le t_m)&\alpha^2&
+ \dfrac12\sqrt{\dfrac{1-4\alpha^2-(1+2\alpha)^2t}{1-t}} .
+\end{array}
+\end{equation}
+For $h\in\mathcal K$, let $A_h$ be the angle at vertex $h$, $z_h=\cos A_h$ and $n_h$ the outward unit normal to the opposite side. The scaled poles are
+\begin{equation}\label{eq:poles}
+ v_1=(1/2+\delta)H_0e_0+H e_1,\quad
+ v_2=(1/2-\delta)H_0e_0-H e_1,\quad
+ v_h=\frac{n_h}{s z_h}-\alpha H_0 e_0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The parallel sections and the tenth contact gave the necessary equations above. We first solve them and then verify the converse.
+
+For the interior formula the positive part in the equation for $\alpha^2$ vanishes. Nonnegativity of $\delta^2$ gives $t\le t_m$, and $\delta\le1/2-\alpha$ gives $t\ge t_j$. For the clipped formula substitute $H_0^{-2}=\alpha^2-(1-t)(\delta-1/2+\alpha)^2$ into the positive section equation. The $\delta^2$ terms cancel. The inequality $\delta>1/2-\alpha$ then gives $t<t_j$. The formulas agree at the junction.
+
+Realize the reference triangle on its circumcircle of radius $s$ centered at zero. Its vertices are $sT_h$ for unit vectors $T_h$. Since zero lies strictly inside, the triangle is acute. Conversely every acute triangle admits this construction. Its opposite side has normal $n_h=(T_j+T_k)/|T_j+T_k|$ and distance $s z_h$ from zero, giving $w_h=n_h/(s z_h)$ as claimed. Here and below $\{h,j,k\}=\mathcal K$ when the indices name the horizontal walls.
+
+Recover $u_i=v_i/|v_i|$ and $\beta_i=\arcsin(1/|v_i|)$. All norms exceed one since $H>1$ and $1/(s z_h)>1$. The positive dependence of the horizontal normals extends to a positive dependence of the five poles by \eqref{eq:poles}. Their rank is four, so this dependence is unique up to scale and every four are independent.
+
+It remains to verify the signs. For each of the three section pairs above, $x_{\sigma\tau}+\rho sT_h$, $\rho=1+\alpha(\sigma+\tau)$, has norm one. Walls $j,k$ have reading one. For $q_h$ the barycentric coordinate of the origin at vertex $h$, one has $0<q_h<1/2$. Taking the norm in $q_h T_h=-\sum_{j\ne h}q_jT_j$ gives the strict upper bound. Hence $w_h\cdot sT_h=1-1/q_h$ and the off-wall reading is $1-\rho/q_h<-1$. 
+
+To prove tangency, observe that $sT_h$ is a positive combination of $w_j,w_k$. These normals lie on opposite sides of $T_h$ at angles $A_j,A_k<\pi/2$. Dotting with $sT_h$ gives coefficient sum $t$. Consequently the two horizontal active pole coefficients may be chosen positive with sum $\rho t$. The signed distinguished coefficients for the unit witness are
+\[
+ \sigma\,[\sigma |b_1|^2+\tau b_1\cdot b_2+\alpha\rho t],
+ \qquad
+ \tau\,[\sigma b_1\cdot b_2+\tau |b_2|^2+\alpha\rho t].
+\]
+With $b_1\cdot b_2=-\alpha(1+\alpha)t$, these are positive at each section. The witness is thus a nonnegative combination of the tight signed poles. Taking its scalar product with itself shows that the coefficients sum to one. Its scalar product with any feasible point is therefore at least one, proving tangency. 
+
+For the tenth contact we have $f(1/\alpha)=1$. The right derivative there is positive. On the clipped branch $f'(1/\alpha)/2=\alpha-(1-t)(\alpha-1/2+\delta)>0$, and on the interior branch it equals $\alpha$. Convexity gives the minimum over the full allowed ray. 
+
+The pairs $B_1,B_2$, oriented with all horizontal signs negative, each force a split outside $[1,T-1]$, with one reading at most $-1$. For $T\ge1/\alpha>2$, that split is strictly farther from the unconstrained optimum than the nearest point of $[1,T-1]$, since both unconstrained readings are strictly between zero and $T$. Its squared norm exceeds $f(T)\ge1$. The all-positive sign is excluded by positive dependence. 
+
+Finally $x_{11}-(1+2\alpha)sT_h$ has both distinguished readings one, the two negative readings $-1-4\alpha$, and the positive horizontal reading $-2\alpha+(1+2\alpha)(1/q_h-1)>1$. Increase both distinguished readings slightly and decrease the horizontal length continuously to stay on the sphere. All five inequalities become strict. This accounts for the three live signs and completes the converse.
+\end{proof}
+
+\subsection{Plan of the estimates}
+Figure~\ref{fig:branches} divides the parameter region according to the proof available. For $\alpha\ge1/10$ we can often replace the distinguished poles by a single pole in a three-dimensional section. Section~\ref{sec:comparison} bounds the cost of lifting the resulting balls. Near $t=0$ the cap of the second wall is so small that we can use Euclidean planks instead.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=21.6cm,y=6.1cm,font=\footnotesize,
+    line join=round,every node/.style={inner sep=1.6pt}]
+  \definecolor{hand}{HTML}{D8EEDB}
+  \definecolor{cert}{HTML}{186443}
+  \definecolor{beyond}{HTML}{F8DAD7}
+  \fill[hand] (0,0) rectangle (.5,1);
+  \def\outsidefamily{(.5,0) -- plot[domain=0:1,samples=129]
+    ({(1-\x*\x)/(2*(1+\x*\x))},\x) -- (0,1) -- (.5,1) -- cycle}
+  \fill[beyond] \outsidefamily;
+  \fill[pattern=dots,pattern color=black!15] \outsidefamily;
+  \fill[cert] (.1,.025) -- plot[domain=.1:.35,samples=90]
+    (\x,{sqrt((1-2*\x)/(1+2*\x))}) -- (.35,.025) -- cycle;
+  \fill[cert] (0,{sqrt(.52)}) -- plot[domain=0:.1,samples=60]
+    (\x,{sqrt((1-2*\x)/(1+2*\x))}) -- (.1,{sqrt(.52)}) -- cycle;
+  \draw[black!40] (0,1) -- (.5,1) -- (.5,0);
+  \draw[thick] plot[domain=0:1,samples=129]
+    ({(1-\x*\x)/(2*(1+\x*\x))},\x);
+  \draw[white,thin] (.1,.025) -- (.1,{sqrt(2/3)});
+  \draw[black!75] (0,{sqrt(.52)}) -- (.1,{sqrt(.52)});
+  \draw[white,line width=1.5pt] plot[domain=0:{sqrt(.5)},samples=80]
+    ({.5-\x*\x},\x);
+  \draw[black,thick,dashed] plot[domain=0:{sqrt(.5)},samples=80]
+    ({.5-\x*\x},\x);
+  \draw[->] (0,0) -- (.523,0) node[right] {$\alpha$};
+  \draw[->] (0,0) -- (0,1.065) node[above] {$\sqrt t$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \a/\labeltext in {.1/{1/10},.35/{7/20},.5/{1/2}}{
+    \draw (\a,0) -- ++(0,-.017) node[below] {$\labeltext$};}
+  \node[left] at (0,1) {$1$};
+  \draw (0,{sqrt(.52)}) -- ++(-.005,0) node[left] {$\sqrt{13/25}$};
+  \draw (0,.025) -- ++(-.005,0) node[left] {$1/40$};
+  \draw[black!50,dotted] (0,.025) -- (.1,.025);
+  \node[align=center] at (.05,.34) {Two equal\\radii};
+  \node[text=white] at (.048,.80) {Large $t$};
+  \node[text=white,align=center] at (.213,.28) {Four-zone\\comparison};
+  \node[align=center] at (.46,.405) {Widths\\alone};
+  \draw[->] (.45,.335) -- (.417,.165);
+  \node at (.36,.888) {Outside the family};
+  \node at (.34,.752) {$t_m=(1-2\alpha)/(1+2\alpha)$};
+  \draw (.262,.72) -- (.225,{sqrt(.55/1.45)});
+  \node at (.348,.603) {$t_j=(1-2\alpha)/2$};
+  \draw[->,preaction={draw=white,line width=1.2pt},shorten >=1pt]
+    (.310,.565) -- (.294,{sqrt(.206)});
+  \node[text=white] at (.25,.113) {Small cap};
+  \draw[white,thick] (.207,.113) -- (.186,.113) -- (.168,.025);
+  \fill (.167,.013) circle[radius=1pt];
+  \filldraw[fill=hand,draw=black!50] (.019,-.172) rectangle ++(.016,.047);
+  \node[right] at (.039,-.148) {Analytic};
+  \fill[cert] (.145,-.172) rectangle ++(.016,.047);
+  \node[right] at (.165,-.148) {Uses intervals};
+  \draw[thick,dashed] (.327,-.148) -- (.358,-.148);
+  \node[right] at (.36,-.148) {Clipped below, interior above};
+\end{tikzpicture}
+\space\caption{The regions of the proof, with vertical coordinate $\sqrt t$. The dashed curve separates the two formulas in \eqref{eq:branches}. The small cap estimate covers $t\le1/1600$ for $1/10\le\alpha\le7/20$. When $L>0$, two equal radii suffice in the indicated lower left region. The estimates for large $t$ include two analytic regions near the boundary.}\label{fig:branches}
+\end{figure}
+
+For $\alpha\le1/10$, $t\le13/25$ and $L>0$, Section~\ref{sec:equal} constructs two balls of equal radius in distinct antipodal pairs. At $t=3/5$ one ball can cover the entire deficit even though each of the other two cells falls short of half (Section~\ref{sec:discussion}). In Section~\ref{sec:large} we allow the radii to vary independently. As $t\to1$ the two distinguished poles coalesce and their half-widths tend to zero. Comparison with the limiting configuration gives estimates uniform in both $\alpha$ and $t$. Appendix~\ref{app:verify} details the interval verifications used in the proof.
+\FloatBarrier
+
+We keep $\alpha,t,s,H,H_0$, the pole notation and $B,L,\Phi$ throughout. The following local symbols distinguish the three estimates.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Section & Local notation\\
+\midrule
+\ref{sec:comparison} & $a=\alpha$, $m$ a projection direction, $D=\pi/2-\beta_1-\beta_2$, $F=b(1)$\\
+\ref{sec:equal} & $a,b$ longitudinal coefficients, $m=s\alpha H_0$, $h$ a widest horizontal wall\\
+ & $D$ scaled horizontal length, $F(x)$ a normalized half-width\\
+\ref{sec:large} & $h$ a narrowest horizontal wall, $m$ a lens center, $w=1-t$\\
+ & $u,v$ angle parameters, $D$ the numerator of the sine of the pole angle\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Projection onto a three-dimensional section}\label{sec:comparison}
+\begin{proposition}\label{prop:greater}
+For $\alpha\ge 1/10$ the inequality \eqref{eq:main} holds for both branches and every acute triangle.
+\end{proposition}
+\begin{proof}[Proof of Proposition~\ref{prop:greater}]
+A limiting triangle minimizes the sum of the horizontal half-widths in the closure. This settles $\alpha\ge7/20$. For smaller $\alpha$ the same limit bounds the cost of projection in the four-zone comparison. A direct cap estimate handles small $t$. Two interval checks complete the proof.
+
+In this section write $a=\alpha$, $c=aH_0$, $M=tc^2$, $\kappa=M-t$, $U=\pi/2-\beta_2$ and $D=U-\beta_1$. The equation for the tenth contact gives $c^2\ge1$, so $\kappa\ge0$. For a horizontal cosine $z$, its half-width is
+\[
+ b(z)=\arcsin\frac{s z}{\sqrt{1+M z^2}}
+     =\arctan\frac{s z}{\sqrt{1+\kappa z^2}},\qquad F=b(1).
+\]
+The horizontal half-width sum $S=\sum_{h=3}^5 b(z_h)$ is strictly greater than $F$, with infimum $F$ as the cosines tend to $(1,0,0)$. To see this set $x_h=\pi/2-A_h$, so $\sum x_h=\pi/2$. The derivative of $b(\sin x)$ is $s\cos x/[(1+M\sin^2 x)\sqrt{1+\kappa\sin^2x}]$, strictly decreasing. The graph of $b(\sin x)$ therefore lies strictly above its endpoint chord in the interior. Summing the chord bounds proves the claim.
+
+\subsection{The half-widths suffice for \texorpdfstring{$a\ge7/20$}{a at least 7/20}}
+
+It suffices to show $D\le F$, since $L=D-S$. Write $k_i=\cot\beta_i$ for $i=1,2$.
+
+On the clipped branch put $\zeta=t/e$, $u=\zeta/(1-\zeta)\in[0,1]$, $b_0=2a$, $P=1-e(1+u)/4$, $g=\sqrt{1+e(1+b_0)u}$. Substitution from the pole formulas gives
+\[
+ k_1^2=\frac{(1-\zeta)(1-4a^2\zeta)}{a^2\zeta(4-e-4\zeta)},\qquad k_2^2=\frac{4\zeta}{4-e-4\zeta}.
+\]
+Thus $k_2^2=u/P$, $1/(k_1k_2)=b_0P/g$, and $\tan^2 F=e u P/(1+b_0 u)$. Applying the tangent subtraction formula to $D=\arctan k_2-\arctan(1/k_1)$ gives
+\[
+ \frac{\tan D}{\tan F}=\frac{\sqrt{1+b_0 u}}{\sqrt e\,P}\frac{g-b_0P}{g+b_0 u}.
+\]
+The factor $(g-b_0P)/(g+b_0 u)$ increases in $g$. Replacing $g$ by $1+e(1+b_0)u/2$ bounds that quotient by $e(A+B_0 u)/(1+h u)$, with $A=1+b_0/4$, $B_0=1/2+3b_0/4$, $h=b_0+e(1+b_0)/2$. Since $Ah-B_0=b_0(1-b_0)(3+b_0)/8\ge0$, the quotient is at most $eA$. Hence $\tan D/\tan F\le(5-e)\sqrt{e/(2-e)}/2$. This increases with $e$ and is strictly below one at $e=3/10$ by squaring.
+
+On the interior branch let $x_1,x_2$ be the two positive distinguished $e_0$ coefficients, and $w=t/(1-t)$. Then $x_1+x_2=1/a$, $x_1x_2=1+(2+1/a)w$, and $k_i^2=x_i^2+w$. For $J=k_1k_2$ we have
+\[
+ J^2=(x_1x_2-w)^2+w/a^2,\quad J\ge x_1x_2+w,\quad k_1+k_2\ge\sqrt{a^{-2}+4w}.
+\]
+The second bound follows by squaring, and the third by adding the vectors $(x_i,\sqrt w)$. In $\tan D=(J-1)/(k_1+k_2)$ rationalize $J-1$ and use both lower bounds to obtain
+\[
+ \frac{\tan D}{s}\le
+ \frac{s(2a+2+1/a-a t)}
+ {[2+(1+1/a)t]\sqrt{(1-t)(1-(1-4a^2)t)}}.
+\]
+For $a\ge7/20$ we have $t\le3/17$. The factors $\sqrt t/[2+(1+1/a)t]$, $(2a+2+1/a-at)/\sqrt{1-t}$, and $(1-(1-4a^2)t)^{-1/2}$ are increasing there, by differentiation. At $t=t_m$ the two distinguished coefficients agree, giving equality in both lower bounds. The resulting ratio $(1+3a)\sqrt{(1-2a)/(1-a)}/(4a)$ decreases with $a$. It is below one at $7/20$, since $1+4a-19a^2-2a^3<0$ there. As $\tan F=s$ on this branch, in either range $D\le F<S$ and the half-widths alone suffice.
+
+\subsection{The four-zone comparison}
+The saving from combining two zones can compensate for the increase in the other three half-widths under projection. We choose each increased half-width so that even the largest radius needed will lift.
+
+\begin{lemma}\label{lem:lift}
+Let $B=\beta_1+\beta_2+S$ and $L=\pi/2-B>0$. Choose a unit $m\in\mathcal E$ with $u_1\cdot m,u_2\cdot m>0$. In $\mathcal V+\mathbb R m$ put $q_i=u_i\cdot m$ for the distinguished poles and $q_h=|\operatorname{proj}(u_h)|$ for horizontal poles. If $q_i\ge\sin(\beta_i+L)$ for every $i$, set
+\[
+ b_i'=\arcsin(\sin(\beta_i+L)/q_i)-L .
+\]
+If $\max(b'_1,b'_2)+\sum_{h=3}^5 b'_h\le B$, then $\Phi\ge\pi/2$.
+\end{lemma}
+\begin{proof}
+The reduced configuration has one merged zone at $m$ of half-width $\max(b_1',b_2')$ and three normalized projected horizontal zones of half-widths $b_h'$. All these half-widths are positive and at most $\pi/2-L$. By \cite[Theorem~1.1]{A} the new four zones on $S^2$ leave distinct antipodal pairs whose radii sum to at least $L$. Decrease the radii to sum to $L$ and discard any zeros. A ball of reduced radius $r\le L$ centered at $x$ certifies the same full-sphere radius. For each wall the ratio $\sin(\beta_i+r)/\sin(b_i'+r)$ is nondecreasing in $r$, since $b_i'\ge\beta_i$, and at $L$ equals $q_i$. The merged half-width is at least either distinguished requirement. The lifted signs are distinct, since the merged sign is copied to both distinguished poles. Thus \eqref{eq:test} holds for all the lifted balls.
+\end{proof}
+
+\subsection{A limiting triangle controls the cost}
+Fix $a\ge1/10$ and $t$. If $D\le F$ the half-widths suffice. Otherwise set $r_*=D-F>0$. A direction satisfying the hypotheses of Lemma~\ref{lem:lift} at the limiting cosines $(1,0,0)$ and trial radius $r_*$ works for every acute triangle with positive deficit at its required radius $0<L\le r_*$. Here the total in the hypothesis is evaluated at the limiting shape, namely $\beta_1+\beta_2+F$. We apply the four-zone theorem only to the actual triangle.
+
+To see this, put $v=(m\cdot e_0)^2$ and write
+\[
+ q(w,z)=\sqrt{\frac{1+w Mz^2}{1+M z^2}},\qquad \theta(w,z)=\arcsin\frac{\sin(b(z)+r_*)}{q(w,z)} .
+\] This $q$ is the horizontal projection length as the squared direction cosine ranges from $v$ to 1. Admissibility at $z=1,w=v$ gives admissibility for all smaller $z$ and larger $w$. The horizontal excess $E(z)=\theta(v,z)-b(z)-r_*$ is the integral from $v$ to 1 of
+\[
+                  \frac{M z^2}{2}\frac{\tan\theta(w,z)}{1+w M z^2}.
+\]
+For fixed $w$, the second factor increases with $z$. In fact $(\log\tan\theta)'=(\log\sin\theta)'/\cos^2\theta$ is at least $(\log\tan(b+r_*))'$ since $q$ decreases with $z$. The logarithmic derivative of the denominator is at most that of $1+M z^2$. Substituting $b'(z)=s/[(1+M z^2)\sqrt{1+\kappa z^2}]$ reduces the assertion to
+\[
+             M z\sqrt{1+\kappa z^2}\sin(2(b(z)+r_*))\le s .
+\]
+On the interior branch $M=t\le s$ and $\kappa=0$. On the clipped branch $e\le4/5$,
+\[
+ M=\frac{e^2(1-t)}{C-4t}\le e/2,\qquad
+ \kappa=\frac{(e-2t)^2}{C-4t}\le\frac{e}{4-e}.
+\]
+The first expression increases and the second decreases with $t$ up to $e/2$. For $t\ge e/4$, $M^2(1+\kappa)\le e^2/(4-e)\le e/4$. For $t\le e/4$, $b(z)+r_*\le D\le U$ and $\sin U=2s/\sqrt C$. Bounding $M$ at $e/4$ and $\kappa$ at zero gives $4M\sqrt{1+\kappa}/\sqrt C\le2\sqrt e/(3-e)\le1$. Indeed in this last range $\sin(2(b(z)+r_*))\le2\sin U$. These inequalities prove monotonicity. An arcsine endpoint follows by continuity of the integral.
+
+We obtain $E(z)\le z^2 E(1)$. The triangle identity $\sum\cos^2 A_h=1-2\prod\cos A_h\le1$ bounds the entire horizontal excess by $E(1)$. At any smaller trial radius, each excess $\arcsin(\sin(b+r)/q)-r-b$ is nondecreasing as a function of $r$ on its admissible interval. Consequently at $L\le r_*$ the saving $\beta_1+\beta_2-\max(b'_1,b'_2)$ is at least its limiting value, while $\sum_{h=3}^5(b'_h-\beta_h)$ is at most $E(1)$. This proves the reduction.
+
+\subsection{A small cap and four planks}
+
+Let $1/10\le a\le7/20$ and $0<t\le1/1600$. This range is clipped. It suffices to consider $B<\pi/2$. The positive cap of distinguished wall 2 has radius $U=\arctan(2s/\sqrt{C-4t})<2s\le1/20$ since $C\ge1.11$. The other four half-widths sum to less than $U$. Project the cap orthographically onto the tangent directions at $u_2$, obtaining a Euclidean ball of radius $\sin U$. For each other wall let $g_i=u_i\cdot u_2$, $\ell_i=\sqrt{1-g_i^2}$, and $f_i$ the unit vector along the tangent projection of $u_i$. The projection of the part of the zone inside the cap is contained in a plank of half-width
+\[
+                  w_i=[\sin\beta_i+|g_i|(1-\cos U)/2]/\ell_i.
+\]
+Indeed for a point in the cap the omitted coordinate belongs to $[\cos U,1]$. Replacing it by the midpoint changes the scalar product with $u_i$ by at most $|g_i|(1-\cos U)/2$. Either strict exterior side of the plank therefore forces the corresponding spherical sign. For each $i\ne2$ some section witness $x$ on the cap rim satisfies $|u_i\cdot x|=\sin\beta_i$. Signed latitude is 1-Lipschitz, so $|\arcsin g_i|\le U+\beta_i<2U$, and all $\ell_i>0$. Each complementary Euclidean sign cell lifts into its spherical cell with at least the same inradius. Projection is 1-Lipschitz, and crossing the cap rim would require reaching the boundary of the projected ball. Different signs here are distinct projective pairs since the cap sign is fixed.
+
+We use Bang's sign choice for planks~\cite{Bang} in the form for finite sets of normals due to Kadets~\cite{Kadets} (see also~\cite[Lemmas~1 and~2]{Ambrus}). Keeping the signed sum of the plank normals gives the gain we need.
+\begin{lemma}\label{lem:planks}
+Let $\rho_j$ be the inradii of the closures of the full-dimensional complementary cells in the projected ball. Then
+\[
+    \sin U\le \max_{\eta_i=\pm1}\big|\sum_i\eta_i w_i f_i\big|+\sum_j\rho_j.
+\]
+\end{lemma}
+\begin{proof}
+For each cell choose an incenter $z_j$ and finitely many outward supporting unit normals at distance $\rho_j$ whose convex hull contains zero. Such normals exist since a strictly separating direction would improve the inball. The active normals form a compact set, so Carath\'eodory's theorem gives a selection of at most four. 
+
+For a plank take its two opposite normals and a point on its midplane. Enlarge each chosen offset by $\varepsilon>0$ and call these enlarged radii $b_j$ for the combined list of cells and planks. Maximize
+\[
+ \Big|\sum_j b_j \xi_j\Big|^2-2\sum_j b_j z_j\cdot\xi_j
+\]
+over one allowed normal per set. Put $x=\sum_j b_j\xi_j$. For any other allowed normal $\eta$ of the same set, maximality gives
+\[
+ (x-z_j)\cdot(\xi_j-\eta)\ge b_j(1-\xi_j\cdot\eta).
+\]
+Averaging over a distribution of $\eta$ with mean zero gives $(x-z_j)\cdot\xi_j\ge b_j$, so $x$ is outside every original cell and plank. The cells and planks cover the projected ball, so $|x|\ge\sin U$. The triangle inequality and $\varepsilon\downarrow0$ yield the displayed bound.
+\end{proof}
+
+For any two plank normals the maximal signed length loses at least $\frac12\min(w_i,w_j)(1-|f_i\cdot f_j|)$ against the sum of lengths. This follows by rationalizing the difference for that pair and bounding the remaining vectors separately. Meanwhile
+\[
+ U-\sin U+\sum_i(w_i-\beta_i)
+ \le U^3/6+U(\sec(2U)-1)+2\tan(2U)(1-\cos U)<5U^3 .
+\]
+The last inequality follows from $\cos(2U)\ge1-2U^2$ and $U\le1/20$. It therefore suffices to find a pair with $\min(\sin\beta_i,\sin\beta_j)(1-|f_i\cdot f_j|)\ge10U^3$.
+
+Here $M\le e/2\le0.4$ and $s^2|v_1|^2\le M/a^2+t/(1-t)<41$, so $\sin\beta_1>0.15s$. Choose a horizontal wall with $z_h\ge1/2$. It has $\sin\beta_h\ge s/(2\sqrt{1.4})>0.15s$. The projection $f_1$ is in the distinguished plane. The unit horizontal pole has a $\mathcal V$-component of length at least $1/\sqrt{1.4}$, which normalization after tangent projection can only increase. Therefore $|f_1\cdot f_h|\le\sqrt{2/7}<0.54$. The product exceeds $0.069s$, whereas $10U^3<80s^3\le0.05s$. The lifted radii therefore sum to at least $U-\sum_{i\ne2}\beta_i=L$.
+
+\subsection{Choosing a common direction}\label{sec:direction}
+
+Take $1/10\le a\le7/20$, $t\ge1/1600$ and put $W=\beta_1+\beta_2+F$. If $W\ge\pi/2$ the half-widths suffice. Otherwise $r_*=\pi/2-W$. Allocate $p=\beta_2+(7/20)\beta_1$ to the merged band and $W-p$ to the horizontal one at the limiting triangle. The directional inequalities at $r_*$ are
+\begin{align*}
+ (u_i\cdot m)\cos(W-p)&\ge\cos(\beta_j+F)\quad(\{i,j\}=\{1,2\}),
+ \\
+ q((m\cdot e_0)^2,1)\cos p&\ge\cos(\beta_1+\beta_2).
+\end{align*}
+Indeed the effective half-widths are obtained by testing the sine threshold at $r_*$. The two other horizontal poles have projection length one and zero half-width. Define $u_0=e_0$ and
+\[
+ d_i=\frac{\cos(\beta_j+F)}{\cos(W-p)},\qquad
+ d_0=\sqrt{\max(0,[(1+M)(\cos(\beta_1+\beta_2)/\cos p)^2-1]/M)} .
+\]
+These lie in $[0,1]$ since $\beta_2\ge\beta_1$ and $\beta_2\le p\le\beta_1+\beta_2$. Positivity of both distinguished scalar products forces $e_0\cdot m>0$. Each condition $u_i\cdot m\ge d_i$ is a closed angular interval of half-length $\arccos d_i$. In the polar coordinate around $e_0$, the distinguished pole angles are in $(-\pi/2,\pi/2)$. All intervals lie in $[-\pi,\pi]$ without wrapping. A common direction exists if and only if the intervals meet pairwise. Taking the cosine of the sum of each pair of half-lengths gives the three tests
+\begin{equation}\label{eq:intervals}
+ u_i\cdot u_j+\sqrt{(1-d_i^2)(1-d_j^2)}\ge d_i d_j\qquad(0\le i<j\le2).
+\end{equation}
+
+Appendix~\ref{app:projection} maps two rectangles onto the clipped and interior branches in this range and verifies \eqref{eq:intervals} wherever $W<\pi/2$. There are 34,834 accepted boxes on the clipped branch and 3,400 on the interior branch. By the preceding reduction this direction works for every acute triangle with $L>0$. The others already have $B\ge\pi/2$. Together with the half-width and small cap estimates this proves Proposition~\ref{prop:greater}.
+\end{proof}
+
+\section{Two balls of equal radius}\label{sec:equal}
+\begin{proposition}\label{prop:equal}
+Suppose $0<\alpha\le 1/10$ and $0<t\le13/25$. For every acute reference triangle with positive deficit $L$, two distinct antipodal pairs each admit a ball of radius strictly greater than $L/2$. One may take the cells whose unique positive horizontal readings are on the two walls of smaller half-width. Ties may be broken arbitrarily.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:equal}]
+We place both centers on the boundary of the cap allowed by the second distinguished wall. A second equality fixes one of their horizontal coordinates. Reflection in that coordinate axis gives two candidates. We estimate the transverse separation needed for the remaining horizontal readings to have opposite signs at the two centers.
+
+\subsection{The two centers}
+In this section $a,b$ denote the two longitudinal coefficients in \eqref{eq:poles}, so $a\ge b>0$ and $H_0=a+b$. In particular
+\[
+ v_1=a e_0+H e_1,\qquad v_2=b e_0-H e_1,\qquad n_j\cdot n_k=-z_h .
+\]
+Write
+\[
+ U=\pi/2-\beta_2,\quad c=\cos U,\quad V=\sin U/s,\quad
+ \xi=(u_2\cdot e_0)/s,\quad m=s\alpha H_0,\quad K=m^2-t .
+\]
+For horizontal walls \eqref{eq:poles} gives $\tan\beta_i=s z_i/\sqrt{1+Kz_i^2}$.
+
+Choose $h$ with largest $z_h$, let $\theta=A_h$, and set $x_i=\pi/2-A_i$. Then $x_j+x_k=\theta$, $x_h=\pi/2-\theta$, and $\theta\le\pi/3$. In horizontal axes $(-n_h,w)$, with $w$ unit, $w\perp n_h$ and $n_j\cdot w>0$, the other two normals have coordinates
+\[
+ n_j=(z_k,\sqrt{1-z_k^2}),\qquad n_k=(z_j,-\sqrt{1-z_j^2}).
+\]
+At $r=L/2$ we have $\beta_i+r<\pi/2$ for every $i$. To see where the centers should lie, choose their projection to the distinguished plane to be $\cos(U-r)u_2$. This makes the second wall tight and leaves horizontal length $\sin(U-r)$. In units of $s\cos r$ put $y=\tan r/s$ and define
+\begin{align*}
+ D&=V-cy,\qquad I=m\xi c,\qquad W=I(1+s\tan(U)y),\\
+ P&=(1-W)\cos\theta+\sqrt{1+K\cos^2\theta}\,y,\qquad Q=\sqrt{D^2-P^2},\\
+ X_\pm&=\cos(U-r)u_2+s\cos(r)\,[P(-n_h)\pm Qw].
+\end{align*}
+Since $s\cos(r)D=\sin(U-r)>0$, these are unit centers whenever $Q$ is real. The scaled horizontal coordinates are $(P,Q)$ and $(P,-Q)$. The common coordinate $P$ enforces contact with wall $h$, while the opposite coordinates $\pm Q$ separate the centers. Their common $e_0$ coordinate multiplied by $m/(s\cos r)$ is $W$. Indeed $P+W\cos\theta=\cos\theta+y\sqrt{1+K\cos^2\theta}$, the equality in \eqref{eq:test} for wall $-h$. Both centers use signs $+1,+2,-h$. Their signs on $j,k$ are reversed. We prove strict clearance at the other three walls, with $Q>0$. The formulas then remain feasible for a slightly larger $r$, by continuity.
+
+For either remaining horizontal wall $i=j$ or $k$, put $z=\sin x_i$, $v=\sin(\theta-x_i)$. Multiply $u_i\cdot X_\pm$ by $s z |v_i|$ and divide by $s\cos r$. The two scalar products and the threshold, after this common rescaling, become
+\[
+ Pv-Wz\pm Q\sqrt{1-v^2},\qquad z+y\sqrt{1+Kz^2}.
+\]
+The sign of the $Q$ term is positive on $j$ for $X_+$ and on $k$ for $X_-$. Thus we obtain the two required strict inequalities at wall $i$ if
+\[
+ Q>\frac{z+|Pv-Wz|+y\sqrt{1+Kz^2}}{\sqrt{1-v^2}}. \tag{S1}
+\]
+Once this bound is proved for both walls it ensures $Q>0$ as well. Wall 1 has the single test $g\cos(U-r)>\sin(\beta_1+r)$, where $g=u_1\cdot u_2$. Thus wall 1 is a scalar comparison and (S1) checks the two remaining walls simultaneously.
+
+\subsection{The clipped branch}\label{sec:handfirst}
+
+Here $t\le1/2-\alpha$ and $C=(1-2\alpha)(3+2\alpha)$. Substitution in the pole formulas gives
+\[
+ m^2=\frac{(1-2\alpha)^2(1-t)}{C-4t},\quad
+ U=\arcsin(2s/\sqrt C),\quad \xi=\frac{1+2\alpha}{\sqrt{(1-t)C}},
+\]
+\[
+ \nu=\frac{\alpha(1+2\alpha)t}{(1-2\alpha)(1-t)},\qquad
+ as=(1-\nu)m/\alpha,\qquad I=\frac{1+2\alpha}{3+2\alpha}.
+\]
+In particular $1/3\le I\le1/3+4\alpha/9$. At fixed $\alpha$, $s\tan U$ increases up to its junction value, which is at most one. Convexity gives $V=2/\sqrt C\ge2/\sqrt3+4\alpha/(3\sqrt3)$. The quantity $m^2$ increases with $t$, decreases with $\alpha$, and equals $t$ at the junction. Indeed the derivative of $(C-4t)/(1-2\alpha)^2$ with respect to $\alpha$ is $8(1-2\alpha-2t)/(1-2\alpha)^3$. The expression $K=(1-2\alpha-2t)^2/(C-4t)$ decreases in either variable up to the junction.
+
+\begin{table}[htb]
+\caption{Upper bounds for the clipped branch. The last row also works on the interior branch through $t=1/2$. The final columns bound $y$ at $0,\pi/4$.}
+\label{tab:equal}
+\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$t$ & $K$ & $c$ & $(U-\beta_1)/s$ & $y_0$ & $y_{45}$\\
+\midrule
+$(0,1/4]$ & $1/3$ & $1$ & $1.240$ & $.196$ & $0$\\
+$[1/4,2/5]$ & $.125$ & $.817$ & $1.307$ & $.227$ & $.003$\\
+$[2/5,1/2)$ & $.030$ & $.684$ & $1.353$ & $.250$ & $.027$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We first bound the deficit, then the clearance of wall 1, and finally the separation in (S1). In Table~\ref{tab:equal} all finite decimals used as bounds are exact rationals. To verify the fourth column of Table~\ref{tab:equal}, use
+\[
+ \frac{\sin\beta_1}{s}\ge\frac{\alpha}{\sqrt{m^2+\alpha^2t/(1-t)}},
+ \qquad \partial_\alpha(U/s)=\frac{4+8\alpha}{C\sqrt{C-4t}}.
+\]
+In the first range the lower bound exceeds $1.60\alpha$ and the derivative is at most $1.51$. At $\alpha=0$, $U/s$ increases with $t$, giving at most $2\arcsin(1/\sqrt3)<1.240$.
+
+ In the second range the derivative is convex in $\alpha$, as a product of positive, increasing convex factors. Its mean over $[0,\alpha]$ is bounded by the mean of its endpoint values at $0,.10$ and $t=.40$, which is less than 1.523. Here $m^2\le3/7$, so $\sin\beta_1/s>1.51\alpha$. At $\alpha=0$ the upper value is $\arcsin(2\sqrt{.4/3})/\sqrt{.4}<1.295$.
+
+For the third range set $b_0=1/2-t$. The function $U/s-1.4\alpha$ is convex in $\alpha$ on $[0,b_0]$, and $\beta_1/s>1.4\alpha$ since $m^2\le1/2$. At $\alpha=0$ the maximum occurs at $t=1/2$. At $b_0$ the expression is $\arctan(1/\sqrt{1-t})/\sqrt t-1.4(1/2-t)$. This is convex in $t$ on $[.4,.5]$. Indeed the numerator of the first term has constant term $\pi/4$, linear coefficient $1/4$, and positive higher coefficients since its derivative is $1/[2(2-t)\sqrt{1-t}]$. After division by $\sqrt t$ the constant term dominates the negative second derivative of the linear term, and the remaining terms are convex. Both endpoint values are less than 1.353.
+
+\subsubsection*{Angular interpolation}
+For $z_i=\sin x$ put $F(x)=\beta_i/s$. The derivative in Section~\ref{sec:comparison} shows that $F$ is increasing and concave.
+Moving the two smaller angles apart at fixed sum $\theta$ minimizes their half-width sum, until either one is zero or the larger reaches $x_h$. Consequently the horizontal half-width sum divided by $s$ has the lower bound
+\[
+ \begin{cases}
+ F(\pi/2-\theta)+F(\theta),&0\le\theta\le\pi/4,\\
+ 2F(\pi/2-\theta)+F(2\theta-\pi/2),&\pi/4\le\theta\le\pi/3.
+ \end{cases}
+\]
+Call this bound $J(\theta)$ and the entry in column four $D_0$. We have
+\[
+ y\le \frac1s\tan\left(\frac{s}{2}\max\{0,D_0-J(\theta)\}\right).
+\]
+Indeed $L/s\le D_0-J(\theta)$. Each formula for $J$ is concave, and the positive part and tangent are increasing convex functions here. The right side is therefore convex on each of the two intervals. It also increases with $s$ at fixed $D_0-J(\theta)$, so we can use the upper value of $s$ in each row when evaluating the endpoints.
+
+At $0,\pi/4,\pi/3$ the lower bounds are $F(\pi/2),2F(\pi/4),3F(\pi/6)$. To verify the last two columns use, at $z=\sin x$, the following lower bounds on $F$. In the first row, $m^2\le.375$, so use $z/\sqrt{1+.375z^2}$. In the second, $m^2\le3/7<.43$. Use $f+.25 f^3/6$, where $f=z/\sqrt{1+.43z^2}$, since $\arcsin v\ge v+v^3/6$. In the third use $\arctan(z/\sqrt{2(1+.030z^2)})/\sqrt{.5}$, since $\arctan(v)/v$ decreases. At $\pi/3$ the half-widths alone cover $\pi/2$ in every row. Thus $y\le y_0+(y_{45}-y_0)4\theta/\pi$ below $\pi/4$, and $y\le y_{45}$ above it.
+
+\subsubsection*{The first distinguished wall}
+At $r=0$ the scalar product of either trial center with $u_1$ is $g\cos U$. The margin in the first wall test, divided by $s$, is
+\[
+ \frac{g\cos U-\sin\beta_1}{s}
+   =\frac{\sin\beta_1}{s}(I/\alpha-2).
+\]
+Indeed $\nu I/\alpha+H^2\cos^2U=1$ by $C=4-(1+2\alpha)^2$, and $(v_1\cdot u_2)\cos U=as\xi c-H^2c^2=I/\alpha-1$. For $\alpha\le.08$, $I-2\alpha>.206$ and $m^2+\alpha^2t/(1-t)\le.51$. For $.08\le\alpha\le.10$, $I-2\alpha\ge.175$ and $m^2\le.42$ by the junction identity, and $\alpha^2 t/(1-t)\le .01\cdot.42/.58<.008$. The gain exceeds .26 in either case. Since $g>0$ and $y\le.250$, it exceeds $y(\cos\beta_1-g\sin U)$, as required for wall 1 after dividing by $s\cos r$.
+
+\subsubsection*{The remaining horizontal walls}
+We have $0<P\le P_0=(2/3)\cos\theta+\sqrt{1+K}\,y\le\cos\theta$. For the last inequality below $\pi/4$, compare the affine bound on $\sqrt{1+K}\,y$ with the chord lower bound on $\cos(\theta)/3$ at the two endpoints. Above $\pi/4$, use $y\le.027$ and $\cos\theta\ge1/2$. Positivity follows from $W<1$.
+
+If $Pv\ge Wz$, drop $-Wz$ from the numerator of (S1). The first two terms then contribute at most
+\[
+ (z+Pv)/\sqrt{1-v^2}=\sin\theta+(P-\cos\theta)\tan(\theta-x_i)\le\sin\theta .
+\]
+If $Pv<Wz$, drop $-Pv$ and use $(1+W)z/\sqrt{1-v^2}$. The ratio $\sin x_i/\cos(\theta-x_i)$ increases in $x_i$. It is bounded by $\sin\theta$ for $\theta\le\pi/4$ and $1/(2\sin\theta)$ for $\theta\ge\pi/4$, since $x_i\le\min(\theta,\pi/2-\theta)$.
+
+Write $R_i$ for the right side of (S1). Since $D=V-cy>0$, it suffices to prove $\sqrt{P^2+R_i^2}+cy<V$. In the second case we have
+\[
+ 1+W\le (4+y)/3+(4\alpha/9)(1+y).
+\]
+The term proportional to $\alpha$ contributes at most $5\alpha/9<V-2/\sqrt3$ to $R_i$, since $y\le.250$ and $V\ge2/\sqrt3+4\alpha/(3\sqrt3)$. Increasing one component increases the Euclidean norm by at most the same amount. After this allowance it suffices to verify
+\[
+ \sqrt{P_0^2+T^2}+cy<2/\sqrt3,\qquad
+ T=\begin{cases}
+ \dfrac{4+y}{3}\sin\theta+y\dfrac{\sqrt{1+K\sin^2\theta}}{\cos\theta},&0\le\theta\le\pi/4,\\[7pt]
+ \dfrac{4+y}{3\sqrt2}+y\sqrt{2+K},&\pi/4\le\theta\le\pi/3 .
+ \end{cases}\tag{S2}
+\]
+The two expressions for $T$ bound the remaining part of (S1). Below $\pi/4$ use $x_j,x_k\le\theta$. Above $\pi/4$ both are at most $\pi/4$, so the coefficient of $y$ is at most $\sqrt{2+K}$. In the second alternative use $1/(2\sin\theta)\le1/\sqrt2$ as above. The resulting first term $(4+y)/(3\sqrt2)$ also dominates the first alternative $\sin\theta\le\sqrt3/2$. On this upper interval (S2) follows in each row on substituting $y_{45}$ for $y$ and $2/(3\sqrt2)+\sqrt{1+K}\,y_{45}$ for $P_0$.
+
+For $[0,\pi/4]$ we interpolate on four shorter intervals. At $i\pi/16$, $0\le i\le4$, put $Y_i=y_0+(y_{45}-y_0)i/4$. On subinterval $i$ use $4+Y_i$ in the first term of $T$ and the upper-endpoint coefficient in the second. Every remaining numerator sine or cosine is bounded by its endpoint interpolant plus .005, since $(\pi/16)^2/8<.005$. The norm of the resulting affine pair plus the affine last term is convex. In each of the three rows of Table~\ref{tab:equal} take $i=0,1,2,3$ and check both endpoints $e=i,i+1$ of subinterval $i$. This gives 24 comparisons of the form
+\begin{align*}
+ P_e&=(2/3)(C_e+.005)+\sqrt{1+K}\,Y_e,\\
+ T_e&=(4+Y_i)(S_e+.005)/3+Y_e\sqrt{1+KS_{i+1}^2}/c_{i+1},\\
+ P_e^2+T_e^2&<(1.153-cY_e)^2 .
+\end{align*}
+Use the row bounds $K,c$ from Table~\ref{tab:equal}. The subscripted $c_{i+1}$ is a lower bound on the cosine at the right endpoint of subinterval $i$. At a shared node use each adjoining interval in turn, since $T_e$ depends on $i$. The upper bounds $S_e,C_e$ for sine and cosine and the lower bounds $c_e$ for cosine are, in increasing order of $e$,
+\begin{align*}
+ (S_e)&=(0,.19510,.38269,.55558,.70711),\\
+ (C_e)&=(1,.98079,.92388,.83148,.70711),\\
+ (c_e)&=(1,.98078,.92387,.83146,.70710).
+\end{align*}
+Rounding each numerator square root upward to a multiple of $.001$ and squaring gives all 24 strict inequalities. Since $1.153<2/\sqrt3$, the centers exist and strictly satisfy the cross walls. This proves the clipped branch.
+
+\subsection{The interior branch through \texorpdfstring{$t=1/2$}{t = 1/2}}
+
+Here $1/2-\alpha\le t\le1/2$ and $H_0=1/\alpha$. Set $E=t/(1-t)$. Equation~\eqref{eq:poles} gives
+\[
+ a+b=1/\alpha,\quad ab=1+2E+E/\alpha,\quad (a-E)(b-E)=(1+E)^2 .
+\]
+We have $2/3\le E\le1$ and $1\le b<1.536$. Indeed $b$ is the smaller root of $b=E+\alpha(1+2E+b^2)$, increasing in both arguments. It equals one at the junction and is $(1-\sqrt{.48})/.20$ at the upper corner. Now $N=b^2+1+E,\ c=1/\sqrt N,\ I=b/N,\ m=s,\ K=0$. In particular $c<.613,\ s\tan U<1.30$.
+
+We first show
+\[
+ U-\beta_1\le \arctan\bigl(s/(1-t)\bigr). \tag{S3}
+\]
+Put $K_0=s/(1-t)=\sqrt{E(1+E)}$ and $R=\sqrt{(E+\alpha(1+E))^2+E}$. The distinguished cotangents are $\sqrt{a^2+E},\sqrt{b^2+E}$, giving
+\[
+ \tan(U-\beta_1)=\frac{R-\alpha}{\sqrt{1+2\alpha(R-E)-2\alpha^2(1+E)}} .
+\]
+For instance, the product of these cotangents is $R/\alpha$, and their sum is the denominator in the last display divided by $\alpha$. The tangent-line bound $R\ge K_0(1+\alpha)$ follows from convexity of this Euclidean norm in $\alpha$. Write $D_1=1+2\alpha(R-E)-2\alpha^2(1+E)$ and
+\[
+ H_1=K_0^2(1+E)+\tfrac{\alpha}{2}\bigl[(1+E)^2+1+2K_0^2(1+E)\bigr].
+\]
+Substitution of $R^2=(E+\alpha(1+E))^2+E$ gives
+\[
+ D_1\bigl(\tan^2(U-\beta_1)-K_0^2\bigr)
+ =(R-\alpha)^2-D_1 K_0^2
+ =2\alpha\bigl[H_1-(1+K_0^2)R\bigr].
+\]
+Hence the tangent-line bound reduces (S3) to the sufficient inequality
+\[
+ (1+\alpha)(1+K_0^2)K_0\ge K_0^2(1+E)
+  +\tfrac{\alpha}{2}\bigl[(1+E)^2+1+2K_0^2(1+E)\bigr]. \tag{S4}
+\]
+At $\alpha=0$ it reduces to $1-s^2-s^3\ge0$. At $\alpha=1/10$ multiplication by $20(1-s^2)^3/(1-s)$ gives
+\[
+ 22s(1-s^2-s^3)\ge(1+s)\bigl(1+(1-s^2)^2\bigr).
+\]
+The left side decreases for $\sqrt{.40}\le s\le\sqrt{.50}$. Up to .70 it exceeds 2.57 while the right side is below 2.33. From .70 upward the left side exceeds 2.27 while the right is below 2.16. Affinity in $\alpha$ proves (S4).
+
+ The derivative of $\arctan(s/(1-s^2))$ is $(1+s^2)/(1-s^2+s^4)$, increasing on this interval and from zero to its left endpoint. Thus $\arctan(K_0)/s$ increases and stays below 1.353. Since $\beta_i=\arctan(s z_i)$ horizontally, the third row of Table~\ref{tab:equal} applies unchanged.
+
+\subsubsection*{The three strict tests}
+For wall 1 put $M_1=(1+\alpha)E/N$. With $v_1\cdot v_2=E(1+\alpha)/\alpha$, its strict test is
+\[
+ M_1(1+y s\tan U)>\alpha+ys\sqrt{(1-\alpha b)^2+\alpha^2 E}. \tag{S5}
+\]
+From $b=[E+\alpha(1+2E)]/(1-\alpha b)$ we get $b/E<1.35/.846<1.60$. Hence $N/E\le2.56E+1+1/E\le4.56$ by convexity. Also $s\tan U>.81$ and the square root in (S5) is at most one. The sufficient inequality $(1+\alpha)(1+.81y)/4.56>\alpha+.708y$ holds at the four corners of $[0,.10]\times[0,.250]$, and therefore throughout by bilinearity.
+
+For the horizontal tests we use $1/3\le I\le\sqrt{1-t}/2<.388$. The lower bound follows from $3b-b^2\ge2\ge1+E$, the upper by maximizing $b/(b^2+H^2)$. Thus $P\le(2/3)\cos\theta+y\le\cos\theta$. Set $V_*=2/\sqrt3$. The useful comparison is
+\[
+ V\ge V_*,\qquad I\le 1/3+.71(V-V_*).
+\]
+At $b=1$, $V=1/\sqrt{t(2-t)}$ and $I=(1-t)/(2-t)$. At $t=.50$ they equal $V_*,1/3$. The ratio of their $t$-derivatives is $t^{3/2}/[(1-t)\sqrt{2-t}]<.58$. At fixed $t$, increasing $b$ increases $V$, with derivative ratio $dI/dV=tV(1+E-b^2)/b\le\sqrt t<.71$. Integration gives the comparison.
+
+Consequently $1+W\le(4+y)/3+.10y+.71(1+1.30y)(V-V_*)$. The last coefficient is less than one. As in (S2), increasing the transverse component increases the norm by at most the same amount. Thus the last term contributes at most $V-V_*$, and $.10y$ contributes at most $.10y/\sqrt2$ on either interval. Since $c+.071<.684$, the third row's allowance $.684y$ absorbs this term. Equation (S2) with $K=0$ now gives the required strict clearances.
+
+\subsection{Continuation to \texorpdfstring{$t=13/25$}{t = 13/25}}\label{sec:handsecond}
+
+On $1/2\le t\le13/25$, $1\le E\le13/12$, $E\le b<1.684$ by the smaller-root formula, $c<.578$ and $s\tan U<1.43$. The right side of (S4) minus its left side is affine in $\alpha$. To bound it above by $.071$ it suffices to check the endpoints. At $\alpha=0$ the original inequality holds. At $\alpha=1/10$ the reduced difference $22s(1-s^2-s^3)-(1+s)(1+(1-s^2)^2)$ exceeds $1.64-2.153$. Multiplying back by $(1-s)/[20(1-s^2)^3]$ bounds the shortfall by $.513\cdot.293/(20\cdot.48^3)<.071$. By the identity preceding (S4), $D_1\ge1-2\alpha^2(1+E)\ge.958$ and
+\[
+ \tan^2(U-\beta_1)-K_0^2\le 2\alpha(.071)/D_1<.015 .
+\] Any excess of the tangent over $K_0$ is at most $.015/(2\sqrt2)$, and on this range the derivative of the arctangent is at most $1/3$ above $K_0$. Since $\arctan(K_0)/s<1.366$, it follows that $(U-\beta_1)/s<1.370$. The new endpoint bounds are $y_0=.260,\ y_{45}=.033,\ y_{60}=0$, using $\beta_i/s\ge\arctan(\sqrt{.52}z_i)/\sqrt{.52}$.
+
+For (S5), $b/E<1.3/(1-.1684)<1.565$ gives $N/E<4.66$, while $s\tan U\ge1$. On $[0,.10]\times[0,.260]$ the new bilinear check $(1+\alpha)(1+y)/4.66>\alpha+.722y$ holds at all four corners. 
+
+For the horizontal tests start at $b=E$, where $V_b=1/\sqrt{1-t+t^2}>1.154$ and $I_b=t(1-t)/(1-t+t^2)\le1/3$. The derivative ratio in $b$ is at most $\sqrt t<.722$. Also $I\ge.332$ by unimodality of $b/N$ and evaluation at $b=E,1.684$. Thus $W\le(1+1.43y)/3+.722(1+1.43y)(V-V_b)$, with the last coefficient less than one. This last term costs at most $V-V_b$. Now $P\le P_0=.668\cos\theta+y\le\cos\theta$ by the angular endpoint bounds.
+
+For $\theta\ge\pi/4$ the remaining norm is bounded by
+\[
+ \sqrt{(.668/\sqrt2+.033)^2+
+ ((4/3+.477\cdot.033)/\sqrt2+\sqrt2\cdot.033)^2}+.578\cdot.033 <1.154 .
+\]
+For $0\le\theta\le\pi/4$ put $\theta_i=i\pi/64$ and $Y_i=.260-.227i/16$ for $0\le i\le16$. For each of the sixteen subintervals $i=0,\ldots,15$ check $e=i,i+1$, again using both adjoining intervals at a shared node. The 32 comparisons are
+\begin{align*}
+ P_e&=.668(\cos\theta_e+.00031)+Y_e,\\
+ T_e&=(4/3+.477Y_i)(\sin\theta_e+.00031)+Y_e/\cos\theta_{i+1},\\
+ P_e^2+T_e^2&<(1.153-.578Y_e)^2 .
+\end{align*}
+They can be checked using rational arithmetic. Use $1-u^2/2+u^4/24-u^6/720+u^8/40320$ at $u=e\cdot3.14159/64$ for each numerator cosine, $u-u^3/6+u^5/120$ at $u=e\cdot3.14160/64$ for each sine, and $1-u^2/2+u^4/24-u^6/720$ at $u=(i+1)3.14160/64$ for the denominator cosine. These outward substitutions give the displayed strict comparisons. The interpolation allowance .00031 exceeds $(\pi/64)^2/8$. Convexity of the norm of the affine upper pair proves the inequality between nodes. This proves Proposition~\ref{prop:equal}.
+\end{proof}
+
+\section{Large circumradii}\label{sec:large}
+\begin{proposition}\label{prop:large}
+For $13/25\le t\le t_m$ the inequality \eqref{eq:main} holds for every admissible $\alpha$ and every acute triangle.
+\end{proposition}
+\begin{proof}[Proof of Proposition~\ref{prop:large}]
+Here $t>t_j$. The interior formula gives $\beta_i=\arctan(s z_i)$ on each horizontal wall. An interval calculation on four variables suffices while $t$ stays away from 1. As $t$ tends to 1 the surplus $\Phi-\pi/2$ can tend to zero. We isolate the two angular regions where this occurs and handle them with explicit centers.
+
+\subsection{Ordering the angles}\label{sec:bandangles}
+Sort the three complementary angles $\pi/2-A_i$ as $y_1\ge y_2\ge y_3$ and put $(V,x,z)=(\sin y_1,\sin y_2,\sin y_3)$. These labels refer only to the horizontal walls. The unit square in $u,v$ parametrizes the closed ordered triangle by
+\[
+ y_2=u(\pi/4-v\pi/12),\quad y_3=uv\pi/6,\quad y_1=\pi/2-y_2-y_3 .
+\]
+Indeed $u=2(2y_2+y_3)/\pi$, $v=3y_3/(2y_2+y_3)$ away from $u=0$, and $u=0$ represents one vertex. The ordering implies $0\le u,v\le1$. Conversely the formulas preserve the ordering and the sum $\pi/2$. The edge $v=0$ gives a limiting right angle. The edge $u=0$ collapses to the limit with two right angles. In particular
+\begin{equation}\label{eq:strips}
+ x+z\le y_2+y_3\le u\pi/3,\qquad z\le y_3\le v\pi/6 .
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+    every node/.style={inner sep=1.6pt},line join=round]
+  \definecolor{hand}{HTML}{D8EEDB}
+  \definecolor{cert}{HTML}{186443}
+  \node[font=\small\bfseries] at (2.48,4.56) {Overlap near $t=1$};
+  \node at (2.48,3.84) {Four-variable boxes from $t=13/25$};
+  \node at (2.48,.44) {Lenses and two-angle boxes};
+  \begin{scope}[x=5.2cm]
+    \fill[black!9] (.21875,1.26) rectangle (.25,3.13);
+    \draw[->] (-.04,2.20) -- (1.08,2.20) node[right] {$t$};
+    \draw (0,2.26) -- (0,2.14) node[below] {$0.98$};
+    \draw (1,2.26) -- (1,2.14) node[below] {$1$};
+    \draw[densely dotted] (.25,3.28) -- (.25,2.20);
+    \draw[densely dotted] (.21875,2.20) -- (.21875,1.12);
+    \draw[cert,line width=2.2pt,<-] (-.035,3.13) -- (.25,3.13);
+    \fill[cert] (.25,3.13) circle[radius=2.4pt];
+    \node[right] at (.28,3.13) {$0.985$};
+    \draw[cert,line width=2.2pt] (.21875,1.26) -- (1,1.26);
+    \fill[cert] (.21875,1.26) circle[radius=2.4pt];
+    \draw[cert,thick,fill=white] (1,1.26) circle[radius=2.4pt];
+    \node[right] at (.23,1.63) {$63/64=0.984375$};
+  \end{scope}
+  \draw[black!30] (6.23,.05) -- (6.23,4.81);
+  \node[font=\small\bfseries] at (9.60,4.56) {For $63/64\leq t<1$};
+  \begin{scope}[shift={(7.79,.31)},x=3.65cm,y=3.65cm]
+    \fill[hand] (0,0) rectangle (1,1);
+    \fill[cert] (.125,.03125) rectangle (1,1);
+    \draw (.125,1) -- (.125,.03125) -- (1,.03125);
+    \draw (0,1) -- (1,1) -- (1,0);
+    \draw[->] (0,0) -- (1.09,0) node[right] {$u$};
+    \draw[->] (0,0) -- (0,1.095) node[left] {$v$};
+    \node[left] at (0,1) {$1$};
+    \node[below] at (1,0) {$1$};
+    \node[below left] at (0,0) {$0$};
+    \draw (.125,0) -- ++(0,-.035) node[below] {$1/8$};
+    \draw (0,.03125) -- ++(-.04,.048) node[left] {$1/32$};
+    \node[rotate=90] at (.0625,.565) {Lenses};
+    \node[text=white,align=center] at (.5625,.53)
+      {\textbf{2,988}\\angular\\rectangles};
+  \end{scope}
+\end{tikzpicture}
+\space\caption{At left the four-variable calculation extends to $0.985$, overlapping the argument starting at $63/64$. At right the two light strips $u\le1/8$ or $v\le1/32$ are covered by spherical lenses. On the dark rectangle the calculation uses only two angles and holds uniformly over the remaining parameters.}\label{fig:endpoint}
+\end{figure}
+
+For $13/25\le t\le .985$ we use balls whose centers are fixed on each of a collection of closed boxes. We test all five signed unit-pole scalar products on the entire box and count at most one radius per antipodal pair. Appendix~\ref{app:bands} gives the coordinates and the counts of the 77,894 accepted boxes in four bands. For the rest of this section assume
+\[
+ 63/64\le t<1,\qquad w=1-t .
+\]
+By \eqref{eq:strips}, $u\le1/8$ implies $x+z\le\pi/24<.14$, and $v\le1/32$ implies $z\le\pi/192<.02$.
+
+\subsection{The two spherical lenses}
+Use $h,j,k$ for the horizontal walls in order of increasing cosine $z,x,V$. Thus $h$ now has the smallest cosine. Their horizontal unit normals satisfy $n_h\cdot n_j=-V,\ n_j\cdot n_k=-z,\ n_k\cdot n_h=-x$, and
+\[
+ z^2+x^2+V^2+2zxV=1.
+\]
+Write $d_i=\sqrt{1+t z_i^2}$. Then $u_i=(-s z_i e_0+n_i)/d_i$ for the three horizontal poles. For the distinguished scaled poles $(a,H),(b,-H)$ we have
+\[
+ E=t/(1-t),\quad H^2=1+E,\quad a+b=1/\alpha,\quad
+ ab=1+2E+E/\alpha .
+\]
+In particular $a\ge b\ge E$ by $b=E+\alpha(1+2E+b^2)$, and $\alpha(1+2E)\le1/2$ by $t\le t_m$.
+
+Start with just the two walls $j,k$. The two intersections of caps with signs $(-,-)$ and $(+,-)$ are lenses. We use subscripts $s,o$ for equal and opposite signs, respectively. Put
+\[
+ p=V+x,\quad q=V-x,\quad D=\sqrt{(1+t)(1-z^2)},\quad G=D+sp .
+\]
+Their radii satisfy
+\begin{align*}
+ T_s=\tan r_s&=(1-z)/G,\\
+ T_o=\tan r_o&=(1+z-2t xV)/G=[w+(1+t)z+tq^2/(1+z)]/G.
+\end{align*}
+Indeed the angle $d$ between $u_j,u_k$ has cosine and sine numerators $txV-z,D$, with common denominator $d_jd_k$. Half-angle subtraction gives the formulas from $2r_s=\pi-d-\beta_j-\beta_k,\ 2r_o=d-\beta_j-\beta_k$. The numerators of both tangents are positive. Neither cap contains the other, since both $\cos d$ and $-\cos d$ are less than $\cos(\beta_j-\beta_k)$. Thus both cap constraints are tight at the respective incenters and $r_s+r_o=\pi/2-\beta_j-\beta_k$.
+To see the radius formula directly, the distances of a center to the two signed poles must sum to at least their angular separation. Equality holds along the joining arc, where the two residual cap radii can be made equal.
+
+For either lens let $d'$ be the distance between $\epsilon_j u_j$ and $\epsilon_k u_k$. The incenter $m$ is at distances $\ell_i=\pi/2-\beta_i-r$ from the two signed poles, with $\ell_j+\ell_k=d'$. Interpolation on the shorter arc gives
+\[
+ m=\frac{\sin\ell_k\,\epsilon_j u_j+\sin\ell_j\,\epsilon_k u_k}{\sin d'}.
+\]
+Using $\sin d'=\sin d$ and putting $X=m/\cos r$ yields
+\[
+ X=\big[\epsilon_j(1-sVT)(-sx e_0+n_j)
+       +\epsilon_k(1-sxT)(-sV e_0+n_k)\big]/D,\qquad T=\tan r .
+\]
+The remaining $h$ sign is opposite the $j$ sign. The $e_0$ coordinate $X_0$ and the signed horizontal expression $C=\epsilon_h(n_h\cdot X-szX_0)$ are
+\[
+ \begin{array}{ll}
+ X_{0s}=(sp-2txV T_s)/D,&
+ C_s=[p(1-tz)-s(x^2+V^2-2tzxV)T_s]/D,\\
+ X_{0o}=sq/D,& C_o=q(1+tz-spT_o)/D .
+ \end{array}
+\]
+The center has zero $e_1$ coordinate. The balls strictly clear the distinguished walls if $X_0>1/b+\sqrt{1+E/b^2}T$. The right side is at most $w/t+T/s$. The test at $h$ is $C>sz+T$. These tests follow by expanding $\sin(\beta_i+r)$. The radii below are less than $\arctan(.45)$ in the first region. In the second the same radius bound follows from its displayed bounds. All relevant sums of a half-width and a trial radius are below $\pi/2$.
+
+\subsection{Two small cosines}
+
+Put $d_0=x+z\le.14$, hence $z\le.07$. The triangle identity gives $1-V=d_0^2/(1+V+2xz)$, first implying $V>.980$, then $V>.990$. Thus $s>.992,\ 1.40<D\le\sqrt2,\ G>2.38$, so $T_s<.421,\ T_o<.45$. The opposite-sign center has $X_{0o}\ge.992(.990-.14)/\sqrt2>.59$. For the same-sign center $sp-2txVT_s\ge sV+(s-.842)x$, giving $X_{0s}>.69$. Both exceed $1/63+.45/.992<.47$, so both base inballs clear the distinguished poles.
+
+We bound the change in the scalar product caused by replacing the oriented $j$ pole by the oppositely oriented $h$ pole. For either unit lens center $m=c_j u_j+c_k u_k$, projection perpendicular to the other pole gives $|c_i|\le1/\sqrt{1-.14^2}$, since $|u_j\cdot u_k|=|txV-z|/(d_jd_k)\le.14$. Directly,
+\[
+ 0\le1+u_h\cdot u_j
+ \le 1-V+\tfrac{t}{2}(x+z)^2 \le 1.01d_0^2.
+\]
+Here $d_hd_j\le1+t(x^2+z^2)/2$. Also
+\[
+ d_k(u_h+u_j)\cdot u_k
+ =-(1-tV)(z/d_h+x/d_j)+(z-x)(1/d_h-1/d_j).
+\]
+Since $|1/d_h-1/d_j|\le t(x^2-z^2)/2$, it follows that
+\[
+ |(u_h+u_j)\cdot u_k|\le d_0[1/64+.51d_0^2+(x-z)^2/2].
+\]
+Combining both estimates gives
+\[
+ |(u_h+u_j)\cdot m|
+ \le \frac{1.01(.14)+1/64+1.01(.14)^2}{\sqrt{1-.14^2}}d_0<.18d_0 .
+\]
+The signed scalar product $\epsilon_j u_j\cdot m$ equals $\sin(\beta_j+r)$, bounded by
+$\sin(\arctan(.14)+\arctan(.45))<.535$. The scalar product $\epsilon_h u_h\cdot m$ lies within $.18d_0$ of it. On the enclosing interval $[-.561,.561]$ the arcsine derivative is less than 1.21. The error in the signed latitudes is consequently below $.22d_0$.
+
+Finally $\beta_j\ge sx/(1+tx^2)>.972x$, and $\beta_h\le z$. Hence
+\[
+ \beta_j-\tfrac12\beta_h>.972x-.5z\ge .236(x+z)>.22d_0.
+\]
+The $h$ clearance at either center therefore exceeds $r-\beta_h/2$. The four other walls allow at least this radius. Both shrunken radii are positive. $G\le\sqrt2+1.14$, $1-z\ge.93$, $1+z-2txV\ge.72$, and $\beta_h/2\le.035$. The two sign pairs are distinct. Their radii sum to at least $\pi/2-\beta_j-\beta_k-\beta_h$, so the surplus is at least $\beta_1+\beta_2$. 
+
+\subsection{One small cosine}
+
+Assume $z\le.02$. The first region permits us to take $x+z>.14$, so $x>.12,\ q<.88$. The triangle identity gives
+\[
+ p^2=2(1-z)-(1-z)q^2/(1+z)>1.96-.88^2,\qquad p>1.088 .
+\]
+Now $D>1.407,\ G>2.48,\ T_s<.404,\ T_o<.404(w+2z+q^2)$. In particular $T_o<.34$. The same-sign inball clears all three remaining walls. Indeed $X_{0s}\ge[sp-.202(sp)^2]/\sqrt2>.59$, since $sp>.992(1.088)$ and the numerator increases up to $\sqrt2$. Also $C_s\ge[.98p-.404]/\sqrt2>.46$. These exceed the respective thresholds $1/63+.404/.992$ and $.02+.404$.
+
+Put $B_s=\beta_1+\beta_2$. With $(a_1,a_2)=(a,b)$ we have $\tan\beta_i=1/\sqrt{a_i^2+E}\ge s/a_i$, since $a_i\ge E$. Moreover $ab/(a+b)=E+\alpha(1+2E)\le E+1/2$. Hence
+\[
+ \tan B_s\ge s/(E+1/2)=2sw/(1+t)>.99w.
+\]
+Here $B_s<\pi/2$ since $a,b\ge63$. If $.58w+.18z\ge .404q^2$, then $T_o<.984w+.988z\le\tan(B_s+\beta_h)$. Thus the surviving same-sign lens alone covers the deficit. Otherwise $w<.697q^2,\ z<2.245q^2$.
+
+For the opposite lens $X_{0o}>.701q$, since $s>.992$ and $D\le\sqrt2$. The distinguished walls are cleared if
+\[
+ .701q>1.425 w+.816 z+.408q^2 .
+\]
+Up to $q=.10$ the right side is below $3.24q^2$. For $.10\le q\le.88$ it is below $.0387+.408q^2$, less than $.701q$ at both endpoints and hence throughout. To check the $h$ wall, note that $(D+spq)/G\le1$. Thus $q>Ds z+(D+spq)T_o$, sufficient for $C_o>sz+T_o$, follows from
+\[
+ q(1-q)> w+(2+\sqrt2)z.
+\]
+For $0<q\le.10$ the right side is at most $8.37q^2<q(1-q)$. For $.10\le q\le.88$ it is below $1/64+(2+\sqrt2)(.02)<.084$, while the left side is at least .09. Both base balls then fit in distinct cells. This proves the second region.
+
+\subsection{A uniform estimate on the remaining rectangle}\label{sec:collar}
+It remains to consider $1/8\le u\le1$ and $1/32\le v\le1$. We may compare all admissible distinguished poles simultaneously with a limiting configuration.
+For every fixed triangle, the horizontal unit pole at cosine $z_i$ lies on the meridian through $n_i$ and $-e_0$. Its distance from its position at $t=1$ is exactly
+\[
+ \delta_i=\beta_i(1)-\beta_i(t)=\arctan z_i-\arctan(s z_i)=\arctan\!\left(\frac{(1-s)z_i}{1+s z_i^2}\right).
+\]
+The negative pole moves the same distance. Against either sign, the signed latitude of a fixed unit center can decrease by at most $\delta_i$ by the spherical triangle inequality. Its clearance after subtracting $\beta_i(t)$ is thus at least its clearance at $t=1$.
+
+The three horizontal half-width losses satisfy
+\[
+ \sum_i\delta_i
+ \le (1-s)\sum_i\frac{z_i}{1+s z_i^2}
+ \le\frac{3(1-t)}{(1+s)^2}<.757w\quad(t<1).
+\]
+The middle bound uses monotonicity of $z/(1+s z^2)$ on $[0,1]$. As in the preceding estimate, the distinguished sum is at least $\arctan(2sw/(1+t))$. Indeed $\tan\beta_i\ge s/a_i$ and $ab/(a+b)=E+\alpha(1+2E)\le E+1/2$. For $0<w\le1/64$, using $\arctan y\ge y/(1+y^2)$ and $2s/(1+t)\le1$ gives $\beta_1+\beta_2\ge sw/(1+w^2)>.99w$. At $w=0$ all these half-width differences vanish. Consequently $\sum_{i=3}^5\arctan z_i$ is a lower bound for $B$, the sum of all five half-widths, throughout the range.
+
+Choose unit centers $Y$ with zero $e_1$ coordinate and $Y_0=Y\cdot e_0>0$. The two distinguished unit poles each have $e_0$ coefficient at least $t/\sqrt{1-t+t^2}$ and half-width at most $\arctan(1/E)$. This follows by substituting $a_i\ge E$ in $a_i/\sqrt{a_i^2+H^2}$ and $\tan\beta_i\le1/a_i$. Their joint clearance at $Y$ is at least
+\[
+ \arcsin\big[(63/\sqrt{4033})Y_0\big]-\arctan(1/63).
+\]
+This leaves only the horizontal clearances and the lower bound on the half-width sum at $t=1$ to evaluate as functions of the two triangle coordinates. The choice of $Y$ may depend on the angular box. Every certified ball then fits for all $63/64\le t<1$ and all admissible $\alpha$ on that box.
+
+The verification in Appendix~\ref{app:endpoint} covers this rectangle with 2,988 accepted subrectangles. Since $63/64=.984375<.985$, the two estimates overlap as shown in Figure~\ref{fig:endpoint}. Proposition~\ref{prop:large} follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:params} gives the stated family. If $B\ge\pi/2$ there is nothing to prove. Otherwise Proposition~\ref{prop:greater} applies for $\alpha\ge1/10$. For $\alpha\le1/10$, Proposition~\ref{prop:equal} gives two balls with total radius greater than $L$ when $t\le13/25$, and Proposition~\ref{prop:large} covers $t\ge13/25$. The shared boundaries belong to both adjoining arguments.
+\end{proof}
+\FloatBarrier
+
+\section{Discussion}\label{sec:discussion}
+The ten contacts impose strong restrictions even before we estimate a radius. The nine contacts in parallel sections force one common triangle. The tenth fixes the longitudinal coefficients in \eqref{eq:branches}. Losing a contact may destroy that description. There are also limits to what the individual estimates can prove even within the family.
+
+\subsection*{When two equal radii fail}
+Here $h$ denotes the narrowest horizontal wall as in Section~\ref{sec:large}. Let $\alpha$ tend to zero at $t=3/5$, with $A_h\to\pi/2$ and $A_j,A_k\to\pi/4$. Put $f=\sqrt{3/10},\ b=3/2,\ H=\sqrt{5/2}$. The limiting normals $n_j,n_k$ are perpendicular and $n_h=-(n_j+n_k)/\sqrt2$. The distinguished walls converge to a zero-width wall of pole $e_0$ and a wall of scaled pole $(b,-H)$. The two equal horizontal half-widths are $\beta_j=\beta_k=\arctan f$, and $\beta_h=0$. Tangent addition gives
+\[
+ 2\arctan(9/200)<L=\arctan(\sqrt{15}/2)-2\arctan f<\arctan(1/8),
+ \qquad .091<\tan L<.094 .
+\]
+The two cells with a single positive horizontal sign on $j$ or $k$ cannot accommodate radius $r=\arctan u,\ u=9/200$. Scale a trial center by $1/\cos r$ and write its coordinates as $X,Y,Z_j,Z_k$ along $e_0,e_1,n_j,n_k$. In the cell positive on $j$ the horizontal requirements $Z_j\ge f(1+X)+u,\ -Z_k\ge f(1-X)+u$ have positive right sides since $|X|\le\sqrt{1+u^2}$. They give $Z_j^2+Z_k^2\ge 2(f+u)^2+2f^2X^2$. Wall 2 requires $bX-HY\ge1+\sqrt{15}u/2$. The weighted Cauchy--Schwarz inequality then bounds the squared norm below by
+\[
+ 2(f+u)^2+\frac{(1+\sqrt{15}u/2)^2}{H^2+b^2/(1+2f^2)}
+ >1.004>1+u^2.
+\]
+Here the denominator is $125/32$. The same contradiction holds with $j,k$ exchanged. In the third cell the unit point $(1/2,-1/2,-1/2,-1/2)$ strictly clears $\arctan(1/8)$. Its signed scalar products with the unit poles, in the order $1,2,h,j,k$, are
+\[
+ \frac12,\quad \frac{b+H}{2\sqrt{b^2+H^2}},\quad \frac1{\sqrt2},\quad
+ \frac{1+f}{2\sqrt{1+f^2}},\quad \frac{1+f}{2\sqrt{1+f^2}}.
+\]
+
+Compactness of trial centers preserves the two strict exclusions under sufficiently small parameter changes. Strict clearance preserves the third witness. Thus at $t=3/5$ for all sufficiently small positive $\alpha$ and all acute triangles sufficiently close to this limit, one cell covers the deficit and the two others have inradii below $L/2$.
+
+For $\alpha\le1/10$ and $L>0$, Proposition~\ref{prop:equal} gives balls of equal radius in two distinct pairs for $t\le13/25$. The example at $t=3/5$ limits how far this conclusion can extend.
+\begin{openquestion}\label{oq:equal}
+How far can one increase the upper bound $13/25$ on $t$ while still guaranteeing two distinct antipodal pairs with inradii at least $L/2$ whenever $0<\alpha\le1/10$ and $L>0$?
+\end{openquestion}
+
+\subsection*{Why a uniform positive surplus is impossible}
+Consider a sequence with $t\to1$ and ordered cosines tending to $(z,x,V)=(0,x,V)$, where $x^2+V^2=1$ and $x\le V$. Both distinguished poles tend to $e_0$ and their half-widths vanish. The limiting normals $n_j,n_k$ are orthogonal. The cell positive on $k$ has limiting radius zero. Indeed if those radii had positive upper limit, a convergent subsequence of centers with radii bounded away from zero would give a unit center with coordinates $c,y,w$ along $e_0,n_j,n_k$ satisfying
+\[
+ c>0,\qquad y<-x(1-c),\qquad w>V(1+c).
+\]
+But then
+\[
+ 1\ge c^2+y^2+w^2>c^2+x^2(1-c)^2+V^2(1+c)^2
+ =1+2c^2+2c(V^2-x^2)\ge1 .
+\]
+The other two cells lie in the two lenses of Section~\ref{sec:large}, whose limiting radii sum to $\pi/2-\beta_j-\beta_k$. The upper bound just obtained, $\beta_h\to0$ and the lower bound in Theorem~\ref{thm:main} together give $\Phi\to\pi/2$. This explains the need for separate estimates near the edges of Figure~\ref{fig:endpoint}. Several half-widths vanish in the limit, so the example leaves the equality question open for positive half-widths.
+
+\subsection*{Beyond the contact hypotheses}
+On a circle, disjoint zone interiors give equality by adding arc lengths. Projection to the pole span gives the same examples in every dimension. For the five-zone case of the general conjecture recorded in~\cite[\S2.3, Conjecture~2]{BL}, we include the circle and propose an equality condition---
+\begin{conjecture}\label{conj:five}
+Let five zones of half-widths in $(0,\pi/2)$ on $S^{d-1}$, $d\ge2$, leave $m$ antipodal pairs of components of inradii $r_1,\ldots,r_m$. Then
+\[
+ \sum_{i=1}^5\beta_i+\sum_{\ell=1}^m r_\ell\ge\pi/2 .
+\]
+Equality holds precisely when the poles have rank two and the zones restricted to the unit circle in their span have pairwise disjoint interiors.
+\end{conjecture}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\appendix
+\section{Verification of the interval bounds}\label{app:verify}
+\small
+The four programs in the supplement verify three interval estimates, in Sections~\ref{sec:direction}, \ref{sec:bandangles} and~\ref{sec:collar}. The 24 endpoint comparisons in Section~\ref{sec:handfirst} and the 32 in Section~\ref{sec:handsecond} use the bounds printed there and are separate from the programs. In both lists each shared node is tested from both adjoining intervals because $T_e$ depends on the subinterval.
+
+The first interval calculation bounds three scalar expressions so that a direction of projection exists. The other two exhibit balls and bound angular sums. Together they used $38{,}234+77{,}894+2{,}988=119{,}116$ accepted leaves, with none unresolved. The regions overlap. Each leaf certifies every point of its box.
+
+\subsection{Enclosures}
+The first program uses Python's \texttt{decimal} module at 40 significant digits. The other three share a 24-digit implementation. Interval arithmetic encloses each result by rounding the lower bound down and the upper bound up. Products and quotients take extrema over the four endpoint combinations, with denominators bounded away from zero. Squaring uses zero as lower bound on intervals containing zero. The endpoints of a square root are adjusted outward until exact squaring brackets the input.
+
+For arctangents use $x\mapsto x/(1+\sqrt{1+x^2})$ three times, enclose the arctangent of the reduced argument by consecutive alternating partial sums and multiply by eight. The reduced arguments are at most $1/4$ in absolute value. The last two powers are 49 and 51 at 40 digits, 37 and 39 at 24 digits. Use $\pi=16\arctan(1/5)-4\arctan(1/239)$ and $\arcsin x=\arctan(x/\sqrt{1-x^2})$ for $0\le x<1$, handling $x=1$ separately. The arguments $1/5$ and $1/239$ already lie in the small interval, so the formula for $\pi$ uses the series directly. Sines and cosines use alternating Taylor bounds on the first quadrant, with reflection or an extremum bound at a quadrant boundary.
+
+\subsection{Three pairs of angular intervals}\label{app:projection}
+Use Section~\ref{sec:comparison}'s notation. For $a\in[1/10,7/20]$ the two maps from unit intervals are
+\begin{align*}
+ t&=1/1600+x(t_j-1/1600) &&(0\le x\le1),\\
+ t&=t_m-h^2(t_m-t_j),\qquad \delta=e h\sqrt{\frac{1+2a}{8(1-t)}} &&(0\le h\le1).
+\end{align*}
+The first covers the clipped branch above the small cap range. The second covers the interior branch including its symmetric endpoint. Both contain the junction.
+
+For directed arithmetic set $\lambda=7/20$, $\eta=(1-\lambda)\beta_1$, $C_b=\cos(F+\eta)$, $C_p=\cos p$. For $i=1,2$ with $j$ the other distinguished index, set $N_i=\cos(F+\beta_j)$ and $T_i^2=\sin(\beta_j-\eta)\sin(2F+\beta_j+\eta)$. With nonnegative square roots put
+\begin{align*}
+ G&=\sin\eta\,\sin(2U-(1+\lambda)\beta_1),\\
+ N_0^2&=\max\{0,M\cos^2(\beta_1+\beta_2)-G\},\qquad
+ T_0^2=\min\{M C_p^2,(1+M)G\}.
+\end{align*}
+Here $T_i^2=C_b^2-N_i^2$ for $i>0$, and $G=C_p^2-\cos^2(\beta_1+\beta_2)$. Thus $d_i=N_i/C_b$ for $i=1,2$ and $d_0=N_0/(\sqrt M C_p)$. Clearing the positive denominators in \eqref{eq:intervals} gives the slacks
+\begin{align*}
+ m_{12}&=(u_1\cdot u_2)C_b^2+T_1T_2-N_1N_2,\\
+ m_{0i}&=(u_i\cdot e_0)C_b\sqrt M\,C_p+T_iT_0-N_iN_0\qquad(i=1,2).
+\end{align*}
+On the clipped branch $u_1\cdot u_2=(\sin\beta_1/\cos U)e(1+a)/[a(3+2a)]$ by substitution of its two longitudinal coefficients. On the interior branch it is $\sin\beta_1\sin\beta_2(1+1/a)t/(1-t)$.
+
+Start with a $20\times20$ grid per branch. Accept by half-widths when the lower endpoint of $W$ is at least the upper endpoint of $\pi/2$. Otherwise check the trigonometric domains and require strictly positive lower bounds for all three slacks. If the enclosures of $W$ and $\pi/2$ overlap, these slacks suffice wherever $W<\pi/2$ and the half-widths suffice elsewhere. Overlap need not imply a crossing. Bisect both coordinates of any undecided box, sharing endpoints. An undecided leaf at depth 14 raises an exception.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Branch & Half-widths & $W$ below & Overlap & Total & Max.\ depth\\
+\midrule
+Clipped & 122 & 26,595 & 8,117 & 34,834 & 11\\
+Interior & 0 & 3,205 & 195 & 3,400 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two acceptance categories appear as \texttt{P35} and \texttt{STRADDLE\_P35}. The smallest lower bounds on the slacks in these categories exceeded $4.8118\times10^{-7}$ and $4.4792\times10^{-6}$ on the clipped and interior branches, respectively. These slacks are dimensionless.
+
+\subsection{Balls on four-dimensional boxes}\label{app:bands}
+On each of the four closed bands in Table~\ref{tab:bands} set
+\[
+ h=\sqrt{1-t},\qquad k=\sqrt{1-2\alpha(1+t)/(1-t)} .
+\]
+Here $h,k$ are coordinates. In particular $0\le k\le1$ spans all admissible $\alpha$ including the limit $\alpha=0$. Use
+\begin{align*}
+ t&=1-h^2,\qquad \alpha=\frac{(1-k^2)h^2}{2(2-h^2)},\qquad P=\tfrac12(1+k\sqrt{1+2\alpha}),\\
+ J&=\frac{(1-k^2)h}{2(2-h^2)},\qquad b_0=1-(1+k^2)h^2/2 .
+\end{align*}
+In the distinguished coordinate plane, normalize $(P,J)$ and $(b_0,-Ph)$ to obtain the unit poles. The sines of their half-widths are $\alpha/\sqrt{P^2+J^2}$ and $Ph^2/\sqrt{b_0^2+P^2h^2}$. To see this, multiply the two scaled poles in \eqref{eq:poles} by $\alpha$ and $Ph^2$, respectively, and use $J=\alpha/h$ and $P(1-P)h^2=\alpha b_0$. The denominators stay positive through $h=0$. Order the horizontal walls by decreasing cosine $V,x,z$ as in Section~\ref{sec:large}. Choose the first horizontal axis opposite the widest wall's normal, and orient the second so the middle normal has positive second coordinate. The normals, numbered $0,1,2$ in the programs, are
+\[
+ (-1,0),\qquad (\sin y_3,\cos y_3),\qquad (\sin y_2,-\cos y_2).
+\]
+The pole at horizontal cosine $z_i$ is $(-s z_i e_0+n_i)/\sqrt{1+t z_i^2}$ and its half-width is $\arctan(s z_i)$. There is no division by a vanishing horizontal cosine.
+
+Each grid ranges over $[0,1]^3$ in $(k,u,v)$, and the bounds of $h$ are rounded outward to multiples of $10^{-5}$ and checked by squaring. On the first two bands start with $4\times2\times4\times4$ boxes in $(h,k,u,v)$, on the other two with $2\times1\times4\times2$. Children share their subdivision point.
+
+If the lower bound on $B$ falls short of the upper bound on $\pi/2$, the programs search at the midpoint of the box. For each of the three sign choices with both distinguished signs positive and one horizontal sign positive, the search proposes at most one six-decimal vector $Y$. For each such vector calculate
+\[
+ R(Y)=\min_{1\le i\le5}\left\{
+ \arcsin\left(\frac{\epsilon_i u_i\cdot Y}{|Y|}\right)-\beta_i\right\}.
+\]
+The entries of $Y$ are exact decimals. Divide the signed dot products by the enclosed norm and discard a vector unless the norm and each signed scalar product have positive lower bounds. From a lower bound on each arcsine subtract the upper bound on the corresponding half-width. Keep only positive lower bounds on $R(Y)$. Require the downward-rounded sum of these bounds and the five lower half-width bounds to exceed the upper bound on $\pi/2$. Binary floating point only suggests centers and subdivision axes.
+
+\begin{table}[htbp]
+\caption{Accepted boxes by number of distinct cells used, with lower bounds on the surplus in radians.}
+\label{tab:bands}
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$t$ & One & Two & Three & Total & Surplus\\
+\midrule
+$[.52,.75]$ & 641 & 11,098 & 448 & 12,187 & $8.2028\times10^{-6}$\\
+$[.75,.90]$ & 7 & 10,262 & 2,332 & 12,601 & $5.9985\times10^{-6}$\\
+$[.90,.96]$ & 16 & 8,164 & 1,621 & 9,801 & $1.9873\times10^{-6}$\\
+$[.96,.985]$ & 25 & 37,624 & 5,656 & 43,305 & $1.5063\times10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two angles at the endpoint}\label{app:endpoint}
+The last program starts with a $7\times6$ grid on $[1/8,1]\times[1/32,1]$. It uses eight-decimal centers in $e_1^\perp$ with positive $e_0$ coordinate. After normalization use the three horizontal tests at $t=1$, the lower bound on the sum of half-widths $\sum_{i=3}^5\arctan z_i$, and the common distinguished clearance in Section~\ref{sec:collar}. The interval calculation gives the lower bound $0.992033729220300464929735$ for $63/\sqrt{4033}$ and the upper bound $0.0158716829917900492088420$ for $\arctan(1/63)$. Repeated cell indices are discarded.
+
+Of 2,988 accepted rectangles, 2,927 used two cells and 61 used three. The maximum depth was 10. The smallest lower bound for the surplus was $8.4199905061556908\times10^{-7}$ radians, on $u\in[.203125,.20703125]$, $v\in[.09375,.109375]$ with two cells.
+
+\clearpage
+\subsection{Reproducing the checks}
+Unpack \texttt{FiveZones-intervals-v1.zip} to obtain four programs and their checksum manifest. The SHA-256 digests below cover the UTF-8 source files with LF line endings, including the final LF. The first file checks the projection. The second checks the first two bands and supplies the interval arithmetic used by the last two files. The third checks the upper bands and the fourth checks the endpoint.
+{\small
+\begin{verbatim}
+verify_slice.py
+  b31d4f9e48da247dd06200910f485420617e17bbcad337ce017173b1cfa56c8d
+verify_piece2_interval_cert.py
+  204ed6c76ad301cbdf9e92ab131a86a26af3b9b082d3253833b902960b9a5274
+verify_piece2_high_t_cert.py
+  89fbe082996eab7c0282b5a3809a559bb953e264711706040bab02db56ef4be0
+verify_piece2_t1_2d_collar_cert.py
+  f4c6dc0c1c4ef0dbdfa753aa8fa41965f6e260b38fcdc7234af6e6250d92681b
+\end{verbatim}
+}
+Open the \texttt{certificate\_sources} directory containing the four programs and their \texttt{SHA256SUMS} file. Compare its four digests with those printed above. From that directory run the following command with Python 3, assertions enabled, and \texttt{sha256sum}. The programs use only the Python standard library.
+{\small
+\begin{verbatim}
+sha256sum -c SHA256SUMS && \
+python3 -I verify_slice.py && \
+python3 -I verify_piece2_interval_cert.py && \
+python3 -I verify_piece2_high_t_cert.py && \
+python3 -I verify_piece2_t1_2d_collar_cert.py
+\end{verbatim}
+}
+Check for four matching digests, seven \texttt{[CERTIFIED]} summaries, no unresolved leaves and exit status zero. The last three programs record any unresolved leaf and exit with status 2 in that event. The subdivision counts describe the reference run. A change in floating-point proposals may change the subdivision without changing the interval tests.
+
+\textbf{Short check.} Run only the checksum comparison and the final Python command. This produces a single summary for the two-angle comparison. In the reference run it gave the rectangle and surplus in Appendix~\ref{app:endpoint}.
+\FloatBarrier
+
+\normalsize
+\begin{thebibliography}{9}
+\bibitem{Ambrus} G.~Ambrus, \emph{A generalization of Bang's lemma}, \href{https://arxiv.org/abs/2201.08823v4}{arXiv:2201.08823v4} (2022).
+\bibitem{Bang} T.~Bang, \emph{A solution of the \textquotedblleft plank problem\textquotedblright}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993. \href{https://doi.org/10.1090/S0002-9939-1951-0046672-4}{doi:10.1090/S0002-9939-1951-0046672-4}
+\bibitem{BL} K.~Bezdek and Z.~L\'angi, \emph{On separability in discrete geometry}, \href{https://arxiv.org/abs/2407.20169v2}{arXiv:2407.20169v2} (2024, revised 12 January 2025).
+\bibitem{A} D.~Goel, \emph{The spherical zone--inradius conjecture holds for up to four zones}, preprint, version 1.00 (11 December 2026). \href{https://hexagonmath.org/2612.01316}{Hexagon 2612.01316} and \href{https://doi.org/10.5281/zenodo.25108767}{doi:10.5281/zenodo.25108767}
+\bibitem{JP} Z.~Jiang and A.~Polyanskii, \emph{Proof of L\'aszl\'o Fejes T\'oth's zone conjecture}, Geom. Funct. Anal. \textbf{27} (2017), 1367--1377. \href{https://arxiv.org/abs/1703.10550}{arXiv:1703.10550}
+\bibitem{Kadets} V.~Kadets, \emph{Coverings by convex bodies and inscribed balls}, Proc. Amer. Math. Soc. \textbf{133} (2005), 1491--1495. \href{https://arxiv.org/abs/math/0312133}{arXiv:math/0312133}
+\bibitem{P} A.~Polyanskii, \emph{A cap covering theorem}, \href{https://arxiv.org/abs/2006.02192v2}{arXiv:2006.02192v2} (1 March 2021). Numbering follows this preprint. Journal version, Combinatorica \textbf{41} (2021), 695--702.
+\end{thebibliography}
+\end{document}
