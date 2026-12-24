@@ -1,0 +1,253 @@
+tex_lines	module	declaration	role	claim	status
+59–67	FiveZones.Paper.WithoutA4	FiveZones.main_theorem_given_two_checks	compared, given checks A.2 and A.3	Theorem 1.1. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. Then the half-widths plus the inradii of the three live pairs sum to at least π/2. Hypotheses: the computer checks of Appendix A.2 (SliceCheck) and A.3 (BandCheck), which are not proved in Lean.	PROVED GIVEN checks A.2 and A.3
+69	FiveZones.Paper.WithoutA4	FiveZones.main_theorem_components_given_two_checks	compared, given checks A.2 and A.3	Theorem 1.1, doubled. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. Then the complement of the zones has finitely many components, and the full widths plus the inradii of all components sum to at least π. Hypotheses: the computer checks of Appendix A.2 (SliceCheck) and A.3 (BandCheck), which are not proved in Lean.	PROVED GIVEN checks A.2 and A.3
+434–458, 497–533, 557–559, 842–845	FiveZones.Paper.WithoutA4	FiveZones.inequality_without_open_checks	compared	Theorem 1.1 where no open check is needed. Inequality (1.1) holds for the arrangements (2.2), (2.3) with admissible parameters, if α ≥ 7/20, or α ≥ 1/10 and t ≤ 1/1600, or α ≤ 1/10 and t ≤ 13/25, or t ≥ 63/64. No computer check is a hypothesis.	PROVED
+32, 36	FiveZones.Paper.Statements	FiveZones.six_components	compared	Section 1. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. Then the complement of the zones has exactly six components.	PROVED
+32, 36	FiveZones.Paper.Statements	FiveZones.isolated_contacts	compared	Section 1. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. If only the interiors of the zones are removed from the sphere, there remain the closures of the live cells and twenty isolated points, in antipodal pairs.	PROVED
+158, 192	FiveZones.Paper.Statements	FiveZones.tangent_le_ten	compared	Section 1. For five zones with half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live sign pairs, at most ten sign pairs are tangent.	PROVED
+161, 996	FiveZones.Paper.Statements	FiveZones.hypotheses_nonvacuous	compared	The conditions on the zones in Theorem 1.1 can be met with half-widths that sum to less than π/2.	PROVED
+184–186	FiveZones.Paper.Statements	FiveZones.lemma_2_1	compared	Lemma 2.1. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. After relabelling and changing signs, the scaled poles u_i / sin β_i have a linear dependence with positive coefficients, the absent pairs are B₁, Z, B₂, and the live pairs are C₃₄, C₃₅, C₄₅. (Walls 1 to 5 have the indices 0 to 4.)	PROVED
+292–314	FiveZones.Paper.Statements	FiveZones.prop_2_2	compared	Proposition 2.2. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. Up to an isometry, a relabelling and changes of sign, it is the arrangement (2.2), (2.3) for admissible parameters α, t and an acute triangle.	PROVED
+292–314, 316–338	FiveZones.Paper.Statements	FiveZones.prop_2_2_converse	compared	Proposition 2.2, the converse. For admissible parameters the arrangement (2.2), (2.3) meets the conditions on the zones in Theorem 1.1, its absent pairs are B₁, Z, B₂, and its live pairs are C₃₄, C₃₅, C₄₅.	PROVED
+32, 293	FiveZones.Paper.Coverage	FiveZones.cov_uniq	compared	Proposition 2.2, the parameters are unique. If the arrangements of two admissible parameter points agree up to an isometry, a relabelling and changes of sign, then α and t are the same, and the angles are the same up to order.	PROVED
+421–423	FiveZones.Paper.Statements	FiveZones.prop_3_1	compared, given check A.2	Proposition 3.1. Inequality (1.1) holds for the arrangements (2.2), (2.3) with admissible parameters and α ≥ 1/10. Hypothesis: the computer check of Appendix A.2 (SliceCheck), which is not proved in Lean.	PROVED GIVEN check A.2
+463–469	FiveZones.Paper.Statements	FiveZones.lemma_3_2	compared	Lemma 3.2, for the arrangements (2.2), (2.3) with admissible parameters and half-widths that sum to π/2 - L with L > 0. Let m be a unit vector in the distinguished plane with u₁·m, u₂·m > 0. Let q_i = u_i·m for the distinguished poles, and for the horizontal ones let q_i be the length of the projection of u_i to the horizontal plane plus ℝm. If q_i ≥ sin(β_i + L) for all i, and max(b'₁, b'₂) + Σ b'_h ≤ Σ β_i for b'_i = arcsin(sin(β_i + L)/q_i) - L, then (1.1) holds.	PROVED
+506–511	FiveZones.Paper.Statements	FiveZones.lemma_3_3	compared	Lemma 3.3. Let m ≥ 1. Take the closed ball of radius R > 0 around the origin of ℝ^m and finitely many planks |f_i·y - c_i| ≤ w_i with unit normals and w_i ≥ 0. Then R is at most the largest |Σ η_i w_i f_i| over all signs η, plus the sum over all η of the inradii of the regions η_i (f_i·y - c_i) ≥ w_i in the ball.	PROVED
+557–559	FiveZones.Paper.Statements	FiveZones.prop_4_1	compared	Proposition 4.1, for the arrangements (2.2), (2.3) with admissible parameters, α ≤ 1/10, t ≤ 13/25 and half-widths that sum to π/2 - L with L > 0. Let h be a widest horizontal wall. For each of the other two horizontal walls, the cell that is positive on both distinguished walls and, of the horizontal walls, only on this one contains a ball of radius larger than L/2.	PROVED
+779–781	FiveZones.Paper.WithoutA4	FiveZones.prop_5_1_given_band_check	compared, given check A.3	Proposition 5.1. Inequality (1.1) holds for the arrangements (2.2), (2.3) with admissible parameters and t ≥ 13/25. Hypothesis: the computer check of Appendix A.3 (BandCheck), which is not proved in Lean.	PROVED GIVEN check A.3
+1003–1013	FiveZones.Paper.Statements	FiveZones.no_uniform_surplus	compared	Section 6. No constant larger than π/2 is possible in (1.1): for each ε > 0 there are admissible parameters for which the half-widths plus the inradii of the three live pairs sum to less than π/2 + ε.	PROVED
+968, 1117–1120	FiveZones.Paper.WithoutA4	FiveZones.endpoint_check	compared	Appendix A.4, proved in Lean: at every point of [1/8, 1] × [1/32, 1] the endpoint test holds.	PROVED
+21–22, 27	-	-	text item (not a claim)	subject classes, keywords, version dates	NOT COUNTED (front matter)
+30–31	-	-	text item (not a claim)	what the conjecture asks	NOT COUNTED (statement of the problem)
+32	FiveZones.Paper.Coverage	FiveZones.cov_iso	row	at most twenty isolated points (ten antipodal pairs) for rank four, every four independent, three live pairs	PROVED
+32	-	-	text item (not a claim)	the proof uses explicit inscribed balls and rigorous interval bounds	NOT COUNTED (route words)
+37–39	-	-	text item (not a claim)	the contacts determine the geometry of the remaining gaps; we use them for the whole family	NOT COUNTED (route words)
+41–48	-	-	text item (not a claim)	definitions of zone, signs and cell	NOT COUNTED (definition)
+49–50	FiveZones.Paper.Statements	FiveZones.cell_connected	row	A nonempty cell is connected, since normalizing a convex combination of two of its points keeps the strict inequalities	PROVED
+51	FiveZones.Paper.Statements	FiveZones.components_eq_cells	row	The nonempty cells are the components of the complement of the closed zones	PROVED
+52	FiveZones.Paper.Statements	FiveZones.cell_reverse	row	Reversing all signs pairs each cell with its antipode	PROVED
+54	FiveZones.Defs	FiveZones.Live	definition	A sign pair is live if its strict inequalities have a solution	NOT COUNTED (definition, not a claim)
+54–57	-	-	text item (not a claim)	definitions of live, tangent, absent and inradius	NOT COUNTED (definition)
+55	FiveZones.Defs	FiveZones.weakCell	definition	The unit solutions of the weak inequalities sin β_i ≤ ε_i u_i · x of a sign	NOT COUNTED (definition, not a claim)
+55	FiveZones.Defs	FiveZones.Tangent	definition	A sign pair is tangent if only the weak inequalities have a solution	NOT COUNTED (definition, not a claim)
+56	FiveZones.Defs	FiveZones.Absent	definition	A sign pair is absent if not even the weak inequalities have a solution	NOT COUNTED (definition, not a claim)
+59–67	FiveZones.Paper.Statements	FiveZones.main_theorem	row, given checks A.2, A.3 and A.4	Theorem 1.1, the five half-widths plus the inradii of the three live pairs sum to at least π/2; the Lean statement takes the three computer checks of Appendix A as hypotheses	PROVED GIVEN checks A.2, A.3 and A.4
+61–62	FiveZones.Defs	FiveZones.pairReps	definition	One representative of each of the sixteen antipodal sign pairs of five zones	NOT COUNTED (definition, not a claim)
+61–63	FiveZones.Defs	FiveZones.livePairs	definition	The live antipodal pairs; Theorem 1.1 assumes three, with inradii r₁, r₂, r₃	NOT COUNTED (definition, not a claim)
+62	FiveZones.Defs	FiveZones.tangentPairs	definition	The tangent antipodal pairs; Theorem 1.1 assumes ten	NOT COUNTED (definition, not a claim)
+69	FiveZones.Paper.Statements	FiveZones.main_theorem_components	row, given checks A.2, A.3 and A.4	Doubling (1.1): finitely many components, and the full widths plus all component inradii sum to at least π; the Lean statement takes the three computer checks of Appendix A as hypotheses	PROVED GIVEN checks A.2, A.3 and A.4
+69	FiveZones.Paper.Statements	FiveZones.one_zone	row	Footnote 1, for d ≥ 2, one zone of half-width β leaves two caps of radius π/2 − β	PROVED
+69, 150	FiveZones.Paper.Statements	FiveZones.companion_four	row	The companion theorem [A, Theorem 1.1] settles up to four zones in d ≥ 2	PROVED
+69, 150	FiveZones.Paper.Statements	FiveZones.companion_two_pairs	row	The companion theorem [A, Theorem 1.1] settles any number of zones leaving at most two antipodal pairs of gaps	PROVED
+69 (footnote)	FiveZones.Paper.Coverage	FiveZones.cov_onezone	row	for d ≥ 2, one zone: finitely many components and 2 beta + sum of inradii = pi (sharp bound pi)	PROVED
+69	-	-	text item (not a claim)	the name "spherical zone–inradius conjecture"	NOT COUNTED (naming)
+69	-	-	text item (not a claim)	Polyanskii attributes it to Didid; we follow Bezdek–Lángi	NOT COUNTED (attribution)
+69	-	-	text item (not a claim)	footnote: Conjecture 8 of the March 2021 preprint prints 2π	NOT COUNTED (history)
+69	-	-	text item (not a claim)	for coverings this is the zone theorem of Jiang–Polyanskii	NOT COUNTED (attribution)
+69	-	-	text item (not a claim)	Theorem 1.1 treats the next value of both counts; the unrestricted five-zone problem remains open	NOT COUNTED (status of an open problem)
+79–139	-	-	text item (caption)	Figure 1 and caption: the general three-pair case remains open	NOT COUNTED (status of an open problem)
+93, 139, 159, 212, 243–268	FiveZones.Paper.Coverage	FiveZones.cov_tri	row	nine contacts = three copies of one acute triangle (angles A) in three distinct parallel planes, scaled 1+2a, 1, 1; circumradii (1+2a)sqrt t, sqrt t, sqrt t	PROVED
+139, 212	FiveZones.Paper.Statements	FiveZones.figure1_domain	row	Figure 1, with R₊/R = 1 + 2α and R² = t the domain 1 < R₊/R < 2, 0 < R² ≤ 2R/R₊ − 1 is the parameter domain of Proposition 2.2	PROVED
+143	-	-	text item (not a claim)	Table 1 caption	NOT COUNTED (caption title)
+161	-	-	text item (not a claim)	the contact hypotheses are substantial	NOT COUNTED (opinion)
+161	-	-	text item (text claim)	five labelled unit poles spanning four dimensions have 5·3 − 6 = 9 degrees of freedom up to rotation	not formalized
+161	-	-	text item (not a claim)	the four parameters describe only the maximal-contact family; no reduction of arbitrary arrangements	NOT COUNTED (scope statement)
+161	-	-	text item (not a claim)	Section 3 applies the four-zone theorem on a three-dimensional section	NOT COUNTED (route words)
+163–168	FiveZones.Paper.Statements	FiveZones.ball_test	row	Test (1.2), for d ≥ 2, an open ball of radius r > 0 with unit center x lies in the cell exactly when ε_i u_i · x ≥ sin(β_i + r) and β_i + r ≤ π/2 for every i	PROVED
+163	-	-	text item (not a claim)	one gap per antipodal pair; definitions of B, L, Φ	NOT COUNTED (definition)
+172–176	FiveZones.Paper.Statements	FiveZones.clearance_attained	row	For d ≥ 2 the signed clearance max_x min_i {arcsin(ε_i u_i · x) − β_i} is attained, and its positive part is the cell's inradius	PROVED
+176	FiveZones.Paper.Statements	FiveZones.pole_span_reduction	row	Passing to the unit sphere of a subspace of dimension at least two that contains the poles preserves every cell's inradius and the type of every sign pair	PROVED
+176	FiveZones.Paper.Coverage	FiveZones.cov_proj	row	projection of a unit vector to a subspace containing w, then normalization, can only increase a positive scalar product with w	PROVED
+178	FiveZones.Paper.Statements	FiveZones.live_weak_closure	row	In a live pair every weak witness is a limit of strict witnesses	PROVED
+178	FiveZones.Paper.Statements	FiveZones.tangent_witness_isolated	row	Since the half-widths are positive, a weak witness satisfies the weak inequalities of no other sign	PROVED
+178	FiveZones.Paper.Statements	FiveZones.dependence_unique	row	The linear dependence of the five poles is unique up to scale and has no zero coefficient	PROVED
+178, 188	FiveZones.Paper.Statements	FiveZones.tangent_unique_witness	row	For a tangent pair the weak inequalities have exactly one unit witness for each orientation	PROVED
+178–181	FiveZones.Paper.Statements	FiveZones.positive_dependence	row	The poles can be oriented so that the scaled poles satisfy ∑ p_i v_i = 0 with all p_i > 0 and ∑ p_i = 1	PROVED
+178, 185, 293	FiveZones.Defs	FiveZones.reorient	definition	Relabelling and reorienting the poles, which leaves the zones unchanged if the half-widths are relabelled too	NOT COUNTED (definition, not a claim)
+178, 322	FiveZones.Family	FiveZones.Params.pole	definition	The unit pole u_i = v_i/|v_i| recovered from the scaled pole v_i = u_i/sin β_i	NOT COUNTED (definition, not a claim)
+178, 182	-	-	text item (not a claim)	scaled poles v_i, scaled readings, threshold one; representatives with at most two minus signs; names Z, B_i, C_ij	NOT COUNTED (definition)
+182	FiveZones.Defs	FiveZones.minusOn	definition	Sign pairs named by their minus signs: the root Z, the singletons B_i and the doubletons C_ij	NOT COUNTED (definition, not a claim)
+182	FiveZones.Paper.Statements	FiveZones.root_absent	row	Positive dependence of the scaled poles excludes the all-positive sign Z even with weak inequalities	PROVED
+182, 558	FiveZones.Family	FiveZones.onlyPos	definition	The doubleton C_hk oriented positive on both distinguished walls and on the remaining horizontal wall	NOT COUNTED (definition, not a claim)
+190	FiveZones.Paper.Coverage	FiveZones.cov_orth	row	image of the readings map is p-perp; it meets every mixed open orthant; strict threshold-zero solution; signed hull omits zero	PROVED
+192	FiveZones.Paper.Coverage	FiveZones.cov_graph	row	sign-pair graph: 16 vertices, closed neighbourhoods of 6, pairwise meets of 2 (endpoints / intermediates), diameter 2, two neighbourhoods <= 10, inclusion-exclusion, no triangles, isolated root, path	PROVED
+192	-	-	text item (not a claim)	this count explains the hypothesis of ten tangent pairs	NOT COUNTED (motivation)
+196	FiveZones.Paper.Coverage	FiveZones.cov_endcirc	row	a triangle on a circle and its homothetic image (ratio r != 0, |r| != 1) cannot both lie on that circle	PROVED
+200	FiveZones.Family	FiveZones.hw	definition	The three horizontal walls 3, 4, 5, as opposed to the distinguished walls 1, 2	NOT COUNTED (definition, not a claim)
+200	-	-	text item (not a claim)	walls 1, 2 distinguished, 3, 4, 5 horizontal; K = {3, 4, 5}	NOT COUNTED (naming)
+206–210	FiveZones.Paper.Coverage	FiveZones.cov_sec	row	every arrangement of Thm 1.1 after Lemma 2.1 relabelling: w_h pairwise independent, sum p_h w_h = 0, v_h.x = -a1 s - a2 t on E, reference triangle nondegenerate with zero inside and circumcentre zero, section witnesses x_st + rho T_h	PROVED
+206	-	-	text item (not a claim)	E, V, x_στ = σb1 + τb2 with v_i·b_j = δ_ij, a_i = p_i/∑_K p_h	NOT COUNTED (definition)
+212, 298–307	FiveZones.Family	FiveZones.Params.H0	definition	H₀ = |v₁ + v₂|, determined by H₀⁻² in (2.2)	NOT COUNTED (definition, not a claim)
+217	FiveZones.Paper.Coverage	FiveZones.cov_dual	row	dual b1, b2 in the span of v1, v2 with b1.b2 < 0 force v1.v2 > 0 and both longitudinal coefficients positive	PROVED
+224	FiveZones.Paper.Coverage	FiveZones.cov_tenth_alpha	row	readings (1, 1, -2a, -2a, -2a) with a >= 1/2 and norm < 1 make C12 live	PROVED
+224–226	FiveZones.Paper.Coverage	FiveZones.cov_tenth_contact	row	every arrangement after relabelling: C12 tangent, its witness lies in E (zero horizontal part), a1 s + a2 t = 1 (T = 1/alpha)	PROVED
+224	-	-	text item (not a claim)	orientation of C12	NOT COUNTED (convention)
+288	FiveZones.Paper.Statements	FiveZones.figure2_tenth	row	Figure 2, for α = 1/6 and t = t_m = 1/2 the tenth contact C₁₂ has scaled readings (3, 3) and zero horizontal component	PROVED
+288	-	-	text item (not a claim)	common drawing scale; open markers locate the sections	NOT COUNTED (figure description)
+293–295, 308	FiveZones.Family	FiveZones.Params	definition	The parameters α, t and the angles A_h of the reference triangle	NOT COUNTED (definition, not a claim)
+293–295	FiveZones.Family	FiveZones.Params.Admissible	definition	The parameter domain 0 < α < 1/2, 0 < t ≤ t_m, with an acute triangle	NOT COUNTED (definition, not a claim)
+295	FiveZones.Family	FiveZones.Params.tm	definition	t_m = (1 − 2α)/(1 + 2α)	NOT COUNTED (definition, not a claim)
+297	FiveZones.Family	FiveZones.Params.e	definition	e = 1 − 2α	NOT COUNTED (definition, not a claim)
+297	FiveZones.Family	FiveZones.Params.tj	definition	t_j = e/2	NOT COUNTED (definition, not a claim)
+297	FiveZones.Family	FiveZones.Params.C	definition	C = e(4 − e)	NOT COUNTED (definition, not a claim)
+297	FiveZones.Family	FiveZones.Params.s	definition	s = √t	NOT COUNTED (definition, not a claim)
+297	FiveZones.Family	FiveZones.Params.H	definition	H = (1 − t)^(−1/2)	NOT COUNTED (definition, not a claim)
+297, 308	-	-	text item (not a claim)	e, t_j, C, s, H; A_h, z_h, n_h	NOT COUNTED (definition)
+298–307	FiveZones.Family	FiveZones.Params.invH0sq	definition	H₀⁻² in (2.2): the clipped formula for t ≤ t_j and α² on the interior branch	NOT COUNTED (definition, not a claim)
+298–307	FiveZones.Family	FiveZones.Params.δ	definition	δ in (2.2): the clipped and the interior formulas	NOT COUNTED (definition, not a claim)
+308	FiveZones.Family	FiveZones.Params.z	definition	z_h = cos A_h	NOT COUNTED (definition, not a claim)
+308, 1086–1089	FiveZones.Family	FiveZones.Params.n₁	definition	First horizontal coordinate of the outward unit normal n_h to the side opposite vertex h	NOT COUNTED (definition, not a claim)
+308, 1086–1089	FiveZones.Family	FiveZones.Params.n₂	definition	Second horizontal coordinate of the outward unit normal n_h to the side opposite vertex h	NOT COUNTED (definition, not a claim)
+309–313	FiveZones.Family	FiveZones.Params.horizPole	definition	The horizontal scaled pole v_h = n_h/(s z_h) − α H₀ e₀ of (2.3)	NOT COUNTED (definition, not a claim)
+309–313	FiveZones.Family	FiveZones.Params.scaledPole	definition	The five scaled poles v_i of (2.3)	NOT COUNTED (definition, not a claim)
+316	-	-	text item (not a claim)	we first solve the equations, then verify the converse	NOT COUNTED (route words)
+320	FiveZones.Paper.Coverage	FiveZones.cov_triangle	row	inscribed triangle: centre strictly inside iff acute; then side h has unit normal (T_j+T_k)/|T_j+T_k| at distance s cos A_h	PROVED
+320	FiveZones.Paper.Coverage	FiveZones.cov_triangle_realize	row	every acute triangle is realized on a circle of radius s centred at zero	PROVED
+322	FiveZones.Family	FiveZones.Params.width	definition	The half-width β_i = arcsin(1/|v_i|)	NOT COUNTED (definition, not a claim)
+322	-	-	text item (not a claim)	u_i = v_i/|v_i|, β_i = arcsin(1/|v_i|)	NOT COUNTED (definition)
+324	FiveZones.Paper.Coverage	FiveZones.cov_conv_sections	row	0 < q_h < 1/2, w_h.sT_h = 1 - 1/q_h, and at the three sections x_st + rho sT_h has norm one, readings s, t, 1, 1 and off-wall reading 1 - rho/q_h < -1	PROVED
+334	FiveZones.Paper.Coverage	FiveZones.cov_conv_tenth	row	f(1/a) = 1, f convex, right derivative 2g with g > 0 (two branch formulas), f >= 1 on the ray	PROVED
+338	FiveZones.Paper.Coverage	FiveZones.cov_conv_corner	row	x11 - (1+2a) sT_h: unit, readings 1, 1, -1-4a, -1-4a and -2a + (1+2a)(1/q_h - 1) > 1	PROVED
+342	-	-	text item (not a claim)	Figure 3 divides the region by proof; one merged pole; planks near t = 0	NOT COUNTED (route words)
+399	-	-	text item (caption)	Figure 3: the dashed curve t = t_j separates the two formulas of (2.2)	NOT COUNTED (figure description)
+402	FiveZones.Paper.Statements	FiveZones.distinguished_limit	row	As t → 1 the two distinguished poles coalesce and their half-widths tend to zero	PROVED
+402	-	-	text item (not a claim)	comparison with the limiting configuration gives uniform estimates; Appendix A details the checks	NOT COUNTED (route words)
+405–419	-	-	text item (not a claim)	table of local notation	NOT COUNTED (notation)
+425	-	-	text item (not a claim)	route summary ("settles α ≥ 7/20 … cap estimate … two interval checks complete the proof")	NOT COUNTED (route words)
+427, 1041	FiveZones.Checks	FiveZones.Checks.SliceData.U	definition	U = π/2 − β₂	NOT COUNTED (definition, not a claim)
+427–432, 484, 638	FiveZones.Paper.Coverage	FiveZones.cov_bsin	row	kappa >= 0, width = b(z), derivative formula of b(sin x), strictly decreasing derivative, b o sin strictly increasing and strictly concave, above its chord	PROVED
+427	-	-	text item (not a claim)	notation a, c, M, κ, U, D	NOT COUNTED (definition)
+428–432	FiveZones.Paper.Statements	FiveZones.horizontal_sum_gt	row	The horizontal half-width sum S is strictly greater than F = b(1)	PROVED
+432	FiveZones.Paper.Statements	FiveZones.horizontal_sum_inf	row	For each ε > 0 some acute triangle at fixed α, t has horizontal half-width sum below F + ε; with horizontal_sum_gt, F is the infimum (the text adds that it is approached as the cosines tend to (1, 0, 0))	PROVED
+432	FiveZones.Paper.Coverage	FiveZones.cov_inf	row	horizontal sum < F + eps once one cosine is within eta of one (cosines -> (1, 0, 0))	PROVED
+434–458	FiveZones.Paper.Statements	FiveZones.widths_suffice	row	Section 3.1, for α ≥ 7/20 the half-widths alone exceed π/2	PROVED
+446	FiveZones.Paper.Coverage	FiveZones.cov_w31_clipped	row	quotient increasing in g, g <= g1, value at g1, Ah - B0 identity, quotient <= eA, the printed expression for tanD/tanF <= (5-e)sqrt(e/(2-e))/2, increasing in e, < 1 at e = 3/10	PROVED
+458	FiveZones.Paper.Coverage	FiveZones.cov_w31_interior	row	tm <= 3/17, three factors increasing, value at tm = (1+3a)sqrt((1-2a)/(1-a))/(4a), decreasing in a, < 1 at 7/20 via 1+4a-19a^2-2a^3 < 0	PROVED
+458	FiveZones.Paper.Coverage	FiveZones.cov_w31_delta_tm	row	at t = tm the two distinguished coefficients agree (delta = 0)	PROVED
+461	-	-	text item (not a claim)	the saving from merging two zones pays for the projection	NOT COUNTED (route words)
+471	FiveZones.Paper.Coverage	FiveZones.cov_ratio_mono	row	sin(beta + r)/sin(b' + r) nondecreasing on [0, L] for 0 < beta <= b', b' + L <= pi/2	PROVED
+471	FiveZones.Paper.Coverage	FiveZones.cov_ratio_at_L	row	with b' = arcsin(sin(beta+L)/q) - L, beta > 0, L >= 0, beta + L <= pi/2 and sin(beta+L) <= q <= 1: b' >= beta, b' + L <= pi/2, ratio at L equals q	PROVED
+475	-	-	text item (not a claim)	the hypothesis total is evaluated at the limiting shape; the four-zone theorem is applied to the actual triangle	NOT COUNTED (route words)
+497–533	FiveZones.Paper.Statements	FiveZones.small_cap	row	Section 3.4, for 1/10 ≤ α ≤ 7/20 and 0 < t ≤ 1/1600 the inequality (1.1) holds	PROVED
+499–503, 527–529, 533	FiveZones.Paper.Coverage	FiveZones.cov_cap	row	small cap as printed: clipped, C >= 1.11, U formula, U < 2s <= 1/20, |arcsin g_i| <= U + beta_i, l_i > 0, if all half-widths sum to less than pi/2 also the sum of the other four < U, U + beta_i < 2U and the budget < 5U^3, M <= e/2 <= .4, < 41, sin b1 > .15s, wall with z >= 1/2, sin b_h >= s/(2 sqrt 1.4), f1 in E, V-part, |f1.f_h| <= sqrt(2/7) < .54, product > .069s, 10U^3 < 80s^3 <= .05s	PROVED
+505	-	-	text item (not a claim)	Bang's sign choice in Kadets' form (see Ambrus); keeping the signed sum gives the gain	NOT COUNTED (attribution)
+513	FiveZones.Paper.Coverage	FiveZones.cov_cara	row	Caratheodory in R^3: zero in the hull of S is in the hull of at most four points of S	PROVED
+531	FiveZones.Paper.Coverage	FiveZones.cov_cap_reduction	row	a plank pair with min(sin b_i, sin b_j)(1 - |f_i.f_j|) >= 10U^3 suffices for (1.1) in the small-cap range	PROVED
+535–553	FiveZones.Paper.Statements	FiveZones.common_direction	row, given check A.2	Section 3.5, for 1/10 ≤ α ≤ 7/20 and t ≥ 1/1600 the inequality (1.1) holds, given check A.2 (the common projection direction is a step of the proof, not part of the row)	PROVED GIVEN check A.2
+537	FiveZones.Checks	FiveZones.Checks.SliceData.p	definition	p = β₂ + (7/20)β₁, the allocation to the merged band	NOT COUNTED (definition, not a claim)
+544–548	FiveZones.Paper.Coverage	FiveZones.cov_dir	row	b1 <= b2 <= p <= b1 + b2 and, when W < pi/2, d0, d1, d2 in [0, 1]	PROVED
+553, 1040–1074	FiveZones.Checks	FiveZones.Checks.SliceCheck	hypothesis: computer check A.2	At every real slice input with a in [1/10, 7/20], on both branch maps (0 ≤ x ≤ 1, 0 ≤ h ≤ 1), β₁ + β₂ + F ≥ π/2 or the twelve domain guards hold and the three factored slacks of (3.1) are strictly positive (pointwise; the 38,234 accepted boxes of verify_slice.py are external evidence)	CHECKED BY COMPUTER (A.2)
+553	-	-	text item (not a claim)	34,834 and 3,400 accepted boxes	NOT COUNTED (counts)
+562	-	-	text item (not a claim)	plan of the proof of Proposition 4.1	NOT COUNTED (route words)
+586	FiveZones.Paper.Coverage	FiveZones.cov_eq41	row	continuous unit centres, tight on S near r0 and strict elsewhere at r0, fit a larger radius	PROVED
+598–697	FiveZones.Paper.Statements	FiveZones.prop_4_1_clipped	row	Section 4.2, the clipped branch of Proposition 4.1	PROVED
+609	FiveZones.Paper.Coverage	FiveZones.cov_eq42_point	row	I = (1+2a)/(3+2a) in [1/3, 1/3 + 4a/9], s tan U = 2t/sqrt(C-4t) <= 1, V = 2/sqrt C >= 2/sqrt3 + 4a/(3 sqrt3), m^2 and K closed forms	PROVED
+609	FiveZones.Paper.Coverage	FiveZones.cov_eq42_monotone	row	s tan U and m^2 increase in t, m^2 = t at the junction, K decreases in t; m^2 and K decrease in alpha; derivative of (C-4t)/(1-2a)^2	PROVED
+611–624, 652	FiveZones.Paper.Coverage	FiveZones.cov_eq42_table2	row	Table 2 per row: K, c, (U - b1)/s <= D0, and y <= y0 + (y45 - y0)4 theta/pi below pi/4, y <= y45 above	PROVED
+626	-	-	text item (not a claim)	all finite decimals in Table 2 are exact rationals	NOT COUNTED (convention)
+627–635	FiveZones.Paper.Coverage	FiveZones.cov_eq42_deficit_rows	row	dU/s formula; row 1: <= 1.51, U/s at a = 0 increasing, 2 arcsin(1/sqrt3) < 1.240; row 2: convex, increasing in t, mean < 1.523, a = 0 value < 1.295; row 3: convexity in a and in t, arctan derivative, endpoints < 1.353	PROVED
+627–635	FiveZones.Paper.Coverage	FiveZones.cov_eq42_width1	row	sin b1/s >= a/sqrt(m^2 + a^2 t/(1-t)) > 1.60a (row 1); m^2 <= 3/7, sin b1/s > 1.51a (row 2); m^2 <= 1/2, b1/s > 1.4a (row 3)	PROVED
+638–645, 652	FiveZones.Paper.Coverage	FiveZones.cov_eq42_J	row	theta <= pi/3, width = s F(pi/2 - A), horizontal sum/s >= J(theta), both J formulas concave, J(0), J(pi/4), J(pi/3)	PROVED
+646–650	FiveZones.Paper.Coverage	FiveZones.cov_eq42_ybound	row	y <= (1/s) tan((s/2) max(0, D0 - J)); convex on both intervals; increasing in s	PROVED
+652	FiveZones.Paper.Coverage	FiveZones.cov_eq42_rowF	row	for alpha <= 1/10, row lower bounds on F (m^2 <= .375; m^2 <= 3/7 < .43 with arcsin v >= v + v^3/6; arctan form); equilateral triangle: widths cover pi/2	PROVED
+655–660	FiveZones.Paper.Coverage	FiveZones.cov_eq42_wall1	row	margin identity, nu I/a + H^2 c^2 = 1, (v1.u2) c = a s xi c - H^2 c^2 = I/a - 1, case bounds, gain > .26, g > 0, wall 1 strictly cleared for y <= 1/4	PROVED
+663	FiveZones.Paper.Coverage	FiveZones.cov_eq42_P	row	W < 1, 0 < P <= P0 = (2/3)cos theta + sqrt(1+K) y <= cos theta	PROVED
+665–683	FiveZones.Paper.Coverage	FiveZones.cov_eq42_S2	row	R_i <= T + 5a/9 with the two printed T; (S2) implies sqrt(P^2 + R_i^2) + c y < V	PROVED
+673–675	FiveZones.Paper.Coverage	FiveZones.cov_eq42_allowance	row	1 + W <= (4+y)/3 + (4a/9)(1+y), alpha term <= 5a/9 < V - 2/sqrt3, norm increment lemma	PROVED
+683	FiveZones.Paper.Coverage	FiveZones.cov_eq42_S2_upper	row	(S2) above pi/4 in each row with y45	PROVED
+685–697	FiveZones.Paper.Coverage	FiveZones.cov_eq42_comparisons	row	node bounds S_e, C_e, c_e; (pi/16)^2/8 < .005 and interpolation bound; the 24 comparisons; 1.153 < 2/sqrt3	PROVED
+685–697, 769–775	FiveZones.Paper.Coverage	FiveZones.cov_interp_norm	row	the convexity step of the printed comparisons: a strict bound on norm + affine term at two nodes holds on the segment	PROVED
+699–751	FiveZones.Paper.Statements	FiveZones.prop_4_1_interior	row	Section 4.3, Proposition 4.1 on the interior branch through t = 1/2	PROVED
+705	FiveZones.Paper.Coverage	FiveZones.cov_eq43_rows	row	2/3 <= E <= 1, b smaller root, 1 <= b < 1.536, c = 1/sqrt N, I = b/N, m = s, K = 0, c < .613, s tan U < 1.30	PROVED
+705, 755	FiveZones.Paper.Coverage	FiveZones.cov_eq43_root	row	smaller root increasing in both arguments, one at the junction, (1 - sqrt .48)/.20 < 1.536 at the corner, < 1.684 at E = 13/12	PROVED
+709	FiveZones.Paper.Coverage	FiveZones.cov_eq43_S3	row	(S3): U - b1 <= arctan(s/(1-t)) for tj <= t <= 1/2	PROVED
+711, 725–734	FiveZones.Paper.Coverage	FiveZones.cov_eq43_S4	row	K0 = sqrt(E(1+E)); (S4) for all a in [0, 1/10] and sqrt .4 <= s <= sqrt .5; the a = 0 and a = 1/10 reductions; LHS decreasing; the four numeric bounds	PROVED
+736	FiveZones.Paper.Coverage	FiveZones.cov_eq43_arctan	row	derivative (1+s^2)/(1-s^2+s^4), increasing on [0, sqrt .5]; arctan(K0)/s increasing and < 1.353 for sqrt .4 <= s <= sqrt .5	PROVED
+739–743	FiveZones.Paper.Coverage	FiveZones.cov_eq43_S5	row	v1.v2 = E(1+a)/a; strict wall-1 test iff (S5); b/E < 1.35/.846 < 1.60; N/E <= 4.56; s tan U > .81; sqrt <= 1; bilinear; (S5) for y <= 1/4	PROVED
+745, 751	FiveZones.Paper.Coverage	FiveZones.cov_eq43_horizontal	row	1/3 <= I <= sqrt(1-t)/2 < .388; V >= V*; I <= 1/3 + .71(V - V*); 1 + W bound with coefficient < 1; c + .071 < .684; P <= (2/3)cos + y <= cos	PROVED
+746–749, 762	FiveZones.Paper.Coverage	FiveZones.cov_eq43_V	row	at b = 1: V = 1/sqrt(t(2-t)), I = (1-t)/(2-t), values at 1/2; t-derivative ratio < .58; b-derivative ratio dI/dV = tV(1+E-b^2)/b, <= sqrt t, for b >= 1	PROVED
+755	FiveZones.Paper.Coverage	FiveZones.cov_eq44_rows	row	interior branch, 1 <= E <= 13/12, E <= b < 1.684, c < .578, s tan U < 1.43	PROVED
+755–758	FiveZones.Paper.Coverage	FiveZones.cov_eq44_deficit	row	(S4) shortfall <= .071, reduced difference > 1.64 - 2.153, .513*.293/(20*.48^3) < .071, D1 >= .958, tan^2 - K0^2 < .015, tan - K0 <= .015/(2 sqrt2), slope <= 1/3, arctan(K0)/s < 1.366, (U - b1)/s < 1.370	PROVED
+758	FiveZones.Paper.Coverage	FiveZones.cov_eq44_y	row	b_i/s >= arctan(sqrt .52 z_i)/sqrt .52; y <= .260 + (.033 - .260)4 theta/pi below pi/4, y <= .033 (pi/3 - theta)/(pi/12) above (y60 = 0)	PROVED
+760	FiveZones.Paper.Coverage	FiveZones.cov_eq44_S5	row	b/E < 1.3/(1 - .1684) < 1.565, N/E < 4.66, s tan U >= 1, bilinear check, (S5) for y <= .26	PROVED
+762	FiveZones.Paper.Coverage	FiveZones.cov_eq44_horizontal	row	V_b = 1/sqrt(1-t+t^2) > 1.154, I_b <= 1/3, V >= V_b, I <= I_b + .722(V - V_b), I >= .332, W bound with coefficient < 1, P <= .668 cos + y <= cos	PROVED
+764–767	FiveZones.Paper.Coverage	FiveZones.cov_eq44_upper	row	the remaining norm above pi/4 is < 1.154 (for every theta in [pi/4, pi/3], and the printed number)	PROVED
+769–775	FiveZones.Paper.Coverage	FiveZones.cov_eq44_comparisons	row	the 32 comparisons; .00031 > (pi/64)^2/8; outward Taylor bounds; the 32 rational comparisons	PROVED
+779–781	FiveZones.Paper.Statements	FiveZones.prop_5_1	row, given checks A.3 and A.4	Proposition 5.1, for 13/25 ≤ t ≤ t_m the inequality (1.1) holds for every admissible α and every acute triangle	PROVED GIVEN checks A.3 and A.4
+783	-	-	text item (not a claim)	four variables suffice away from 1; two angular regions get explicit centres	NOT COUNTED (route words)
+786–790	FiveZones.Checks	FiveZones.Checks.yAngle	definition	The ordered complementary angles y₁ ≥ y₂ ≥ y₃ parametrized by (u, v) in the unit square	NOT COUNTED (definition, not a claim)
+790	FiveZones.Paper.Coverage	FiveZones.cov_uv	row	the (u, v) formulas keep the ordering and the sum pi/2; v = 0 right angle; u = 0 two right angles	PROVED
+835, 841	-	-	text item (not a claim)	2,988 rectangles; 77,894 boxes in four bands	NOT COUNTED (counts)
+841, 1076–1115	FiveZones.Paper.Statements	FiveZones.bands	row, given check A.3	For 13/25 ≤ t ≤ 197/200 the inequality (1.1) holds, given check A.3	PROVED GIVEN check A.3
+841, 1076–1115	FiveZones.Checks	FiveZones.Checks.BandCheck	hypothesis: computer check A.3	At every permitted (h, k, u, v) either the half-widths reach π/2 or positive certified radii of distinct cells give a strict surplus (pointwise; the finite box cover, centers shared within a box and the 77,894 accepted leaves of verify_piece2_interval_cert.py and verify_piece2_high_t_cert.py are external evidence)	CHECKED BY COMPUTER (A.3)
+842–845, 968	FiveZones.Paper.Statements	FiveZones.endpoint	row, given check A.4	For 63/64 ≤ t < 1 the two lenses and the uniform estimate together give (1.1)	PROVED GIVEN check A.4
+842–845, 968	FiveZones.Paper.WithoutA4	FiveZones.endpoint_without_check	row	For 63/64 ≤ t < 1 the two lenses and the uniform estimate together give (1.1); check A.4 proved in Lean	PROVED
+842–843	-	-	text item (not a claim)	standing assumption 63/64 ≤ t < 1, w = 1 − t	NOT COUNTED (setup)
+845, 847–944	FiveZones.Paper.Statements	FiveZones.lens_strips	row	Sections 5.2–5.4, for t ≥ 63/64 the spherical lenses give (1.1) when the two smaller cosines sum to at most .14 or the smallest is at most .02	PROVED
+863–869	FiveZones.Paper.Coverage	FiveZones.cov_lens_radius	row	for d >= 2, two-zone cell inradius = (pi - b0 - b1 - d')/2 when neither cap contains the other and the lens is nonempty	PROVED
+863–868	FiveZones.Paper.Coverage	FiveZones.cov_lens_family	row	family, t >= 63/64, cosines z <= x <= V: tan r_s = (1-z)/G, tan r_o = (1+z-2txV)/G, r_s + r_o = pi/2 - b_j - b_k (as inradii of the two lens cells)	PROVED
+869	FiveZones.Paper.Coverage	FiveZones.cov_lens_bound	row	a ball in two caps has 2r <= pi - b_a - b_b - angle(a, b)	PROVED
+928, 934	FiveZones.Paper.Coverage	FiveZones.cov_tanb_To	row	one small cosine: .58w + .18z >= .404q^2 implies T_o < .984w + .988z	PROVED
+930–934, 960	FiveZones.Paper.Coverage	FiveZones.cov_tanb	row	tan b_i = 1/sqrt(a_i^2 + E) >= s/a_i, b >= E, ab/(a+b) = E + a(1+2E) <= E + 1/2, tan B_s >= 2sw/(1+t) > .99w, b >= 63, B_s < pi/2, .984w + .988z <= tan(B_s + b_h), arctan bound, sw/(1+w^2) > .99w	PROVED
+946–968	FiveZones.Paper.Statements	FiveZones.collar	row, given check A.4	Section 5.5, for t ≥ 63/64, 1/8 ≤ u ≤ 1 and 1/32 ≤ v ≤ 1 the balls certified at t = 1 give (1.1) for every admissible α	PROVED GIVEN check A.4
+946–968	FiveZones.Paper.WithoutA4	FiveZones.collar_without_check	row	Section 5.5 as in the row above, with check A.4 proved in Lean	PROVED
+947	-	-	text item (not a claim)	compare all distinguished poles with a limiting configuration	NOT COUNTED (route words)
+954–958, 962–964	FiveZones.Paper.Coverage	FiveZones.cov_collar	row	sum delta_i <= (1-s) sum z/(1+sz^2) <= 3(1-t)/(1+s)^2 < .757(1-t); monotonicity; b >= E; e0 coefficient >= t/sqrt(1-t+t^2); width <= arctan(1/E)	PROVED
+962–966, 1118	FiveZones.Checks	FiveZones.Checks.EndpointOK	definition	At t = 1 and a point (u, v): the half-widths ∑ arctan z_i reach π/2, or centers Y clear the three horizontal walls and the common distinguished bound arcsin((63/√4033) Y₀/‖Y‖) − arctan(1/63), with total above π/2	NOT COUNTED (definition, not a claim)
+968, 1117–1120	FiveZones.Checks	FiveZones.Checks.EndpointCheck	hypothesis: computer check A.4	At every point (u, v) of [1/8, 1] × [1/32, 1] the endpoint test EndpointOK holds (pointwise; the 2,988 accepted rectangles of verify_piece2_t1_2d_collar_cert.py are external evidence)	CHECKED BY COMPUTER (A.4)
+977	-	-	text item (not a claim)	losing a contact may destroy that description; limits of the individual estimates	NOT COUNTED (remark without a precise claim)
+979–996	FiveZones.Paper.Statements	FiveZones.equal_radii_fail	row	At t = 3/5, small α and triangles near A_h = π/2, A_j = A_k = π/4, the deficit is positive, one cell covers it and the other two have inradii below L/2	PROVED
+980–994	FiveZones.Paper.Coverage	FiveZones.cov_lim6	row	limit arrangement: convergence of the family; L identity and bounds; 125/32; > 1.004 > 1 + u^2; no ball of radius arctan(9/200) in the cells positive on j or k; the unit point, its five scalar products, clearance > arctan(1/8)	PROVED
+998	FiveZones.Paper.Coverage	FiveZones.cov_oq	row	near the t = 3/5 limit: L > 0 and no two distinct live pairs both with inradius >= L/2; such parameters exist with alpha <= 1/10	PROVED
+999–1001	-	-	text item (not a claim)	Open Question 6.1	NOT COUNTED (open question)
+1004	FiveZones.Paper.Coverage	FiveZones.cov_lim1	row	both distinguished unit poles tend to e0 as t -> 1, uniformly	PROVED
+1004–1013	FiveZones.Paper.Coverage	FiveZones.cov_seq	row	sequence t -> 1, cosines -> (0, x, V) with 0 <= x <= V: n_j.n_k -> 0, inradius of the cell positive on k -> 0, eventually r_h + r_j <= pi/2 - b_j - b_k, b_h -> 0	PROVED
+1013	FiveZones.Paper.Coverage	FiveZones.cov_seq_limit	row	along such a sequence Phi -> pi/2 (no computer check: eventually t >= 63/64 and the smallest cosine <= 1/50, where the two-lens estimate gives the lower bound)	PROVED
+1013	-	-	text item (not a claim)	this explains the estimates near the edges of Figure 4; equality stays open for positive half-widths	NOT COUNTED (remark on an open question)
+1016	FiveZones.Paper.Statements	FiveZones.circle_equality	row	On the circle (dimension two), zones with disjoint interiors give equality (the text's extension to every dimension by projection is not part of the row)	PROVED
+1016	FiveZones.Paper.Coverage	FiveZones.cov_circ	row	circle examples give equality in every dimension via a linear isometric embedding	PROVED
+1016–1023	-	-	text item (not a claim)	we include the circle and propose an equality condition; Conjecture 6.2	NOT COUNTED (conjecture)
+1025–1026	-	-	text item (not a claim)	Acknowledgments	NOT COUNTED (history)
+1031	-	-	text item (not a claim)	the four programs verify three estimates; the 24 and 32 comparisons are separate; shared nodes tested from both sides	NOT COUNTED (program description)
+1033	-	-	text item (not a claim)	roles of the three calculations; 38,234 + 77,894 + 2,988 = 119,116 accepted leaves, none unresolved	NOT COUNTED (counts)
+1036	-	-	text item (not a claim)	interval arithmetic: precision, outward rounding, products, quotients, squares, square roots	NOT COUNTED (program implementation)
+1037–1038	FiveZones.Paper.Coverage	FiveZones.cov_arctan_reduction	row	arctan by three halvings y -> y/(1+sqrt(1+y^2)), reduced argument < 1/4	PROVED
+1037–1038	FiveZones.Paper.Coverage	FiveZones.cov_machin	row	pi = 16 arctan(1/5) - 4 arctan(1/239); 1/5 and 1/239 already reduced	PROVED
+1037–1038	FiveZones.Paper.Coverage	FiveZones.cov_arcsin_arctan	row	arcsin x = arctan(x/sqrt(1-x^2)) on (-1,1); arcsin 1 = pi/2	PROVED
+1037–1038	-	-	text item (not a claim)	series lengths (49/51, 37/39 terms), Taylor bounds for sin and cos, quadrant handling	NOT COUNTED (program implementation)
+1041–1046, 1059	FiveZones.Checks	FiveZones.Checks.clippedData	definition	The clipped-branch map t = 1/1600 + x(t_j − 1/1600) and the slack-test inputs there	NOT COUNTED (definition, not a claim)
+1041–1046, 1059	FiveZones.Checks	FiveZones.Checks.interiorData	definition	The interior-branch map t = t_m − h²(t_m − t_j), with its δ, and the slack-test inputs there	NOT COUNTED (definition, not a claim)
+1047–1059	FiveZones.Checks	FiveZones.Checks.SliceData	definition	The inputs of the slack test: the e₀ coordinates of u₁ and u₂, u₁ · u₂, β₁, β₂, M and F	NOT COUNTED (definition, not a claim)
+1048	FiveZones.Checks	FiveZones.Checks.SliceData.lam	definition	λ = 7/20	NOT COUNTED (definition, not a claim)
+1048	FiveZones.Checks	FiveZones.Checks.SliceData.η	definition	η = (1 − λ)β₁	NOT COUNTED (definition, not a claim)
+1048	FiveZones.Checks	FiveZones.Checks.SliceData.Cb	definition	C_b = cos(F + η)	NOT COUNTED (definition, not a claim)
+1048	FiveZones.Checks	FiveZones.Checks.SliceData.Cp	definition	C_p = cos p	NOT COUNTED (definition, not a claim)
+1048	FiveZones.Checks	FiveZones.Checks.SliceData.N1	definition	N₁ = cos(F + β₂)	NOT COUNTED (definition, not a claim)
+1048	FiveZones.Checks	FiveZones.Checks.SliceData.N2	definition	N₂ = cos(F + β₁)	NOT COUNTED (definition, not a claim)
+1048	FiveZones.Checks	FiveZones.Checks.SliceData.T1	definition	T₁² = sin(β₂ − η) sin(2F + β₂ + η)	NOT COUNTED (definition, not a claim)
+1048	FiveZones.Checks	FiveZones.Checks.SliceData.T2	definition	T₂² = sin(β₁ − η) sin(2F + β₁ + η)	NOT COUNTED (definition, not a claim)
+1050	FiveZones.Checks	FiveZones.Checks.SliceData.G	definition	G = sin η sin(2U − (1 + λ)β₁)	NOT COUNTED (definition, not a claim)
+1051	FiveZones.Checks	FiveZones.Checks.SliceData.N0	definition	N₀² = max{0, M cos²(β₁ + β₂) − G}	NOT COUNTED (definition, not a claim)
+1052	FiveZones.Checks	FiveZones.Checks.SliceData.T0	definition	T₀² = min{M C_p², (1 + M)G}	NOT COUNTED (definition, not a claim)
+1056	FiveZones.Checks	FiveZones.Checks.SliceData.m12	definition	The slack m₁₂ = (u₁ · u₂)C_b² + T₁T₂ − N₁N₂	NOT COUNTED (definition, not a claim)
+1057	FiveZones.Checks	FiveZones.Checks.SliceData.m01	definition	The slack m₀₁ = (u₁ · e₀)C_b √M C_p + T₁T₀ − N₁N₀	NOT COUNTED (definition, not a claim)
+1057	FiveZones.Checks	FiveZones.Checks.SliceData.m02	definition	The slack m₀₂ = (u₂ · e₀)C_b √M C_p + T₂T₀ − N₂N₀	NOT COUNTED (definition, not a claim)
+1061	FiveZones.Checks	FiveZones.Checks.SliceData.domain	definition	The trigonometric domains checked before the slacks; the text does not list the conditions	NOT COUNTED (definition, not a claim)
+1061	FiveZones.Checks	FiveZones.Checks.SliceData.OK	definition	At a slice input: β₁ + β₂ + F ≥ π/2, or the twelve domain guards hold and the three factored slacks are strictly positive	NOT COUNTED (definition, not a claim)
+1061	-	-	text item (not a claim)	grid, acceptance rules, bisection, depth limit	NOT COUNTED (program method)
+1063–1074	-	-	text item (not a claim)	table of A.2 counts, depths, category names, smallest slacks	NOT COUNTED (program output)
+1082–1090	FiveZones.Checks	FiveZones.Checks.bandPole	definition	The five unit poles at (h, k, u, v)	NOT COUNTED (definition, not a claim)
+1086–1089	FiveZones.Checks	FiveZones.Checks.normal	definition	The horizontal normals (−1, 0), (sin y₃, cos y₃), (sin y₂, −cos y₂), numbered 0, 1, 2	NOT COUNTED (definition, not a claim)
+1086–1090	FiveZones.Checks	FiveZones.Checks.bandWidth	definition	The five half-widths: arcsin of α/√(P² + J²) and of Ph²/√(b₀² + P²h²), and arctan(s z_i)	NOT COUNTED (definition, not a claim)
+1086	FiveZones.Paper.Coverage	FiveZones.cov_band_denominators	row	the band-coordinate denominators stay positive through h = 0	PROVED
+1090, 1118	FiveZones.Checks	FiveZones.Checks.endPole	definition	The three horizontal unit poles at t = 1	NOT COUNTED (definition, not a claim)
+1090–1092	-	-	text item (not a claim)	no division by a vanishing cosine; grids; outward rounding of h; initial subdivisions	NOT COUNTED (program implementation)
+1094	FiveZones.Checks	FiveZones.Checks.cellSign	definition	The three sign choices with both distinguished signs and one horizontal sign positive	NOT COUNTED (definition, not a claim)
+1094–1099	FiveZones.Checks	FiveZones.Checks.BandOK	definition	At a point (h, k, u, v): the half-widths reach π/2, or positive certified radii r of distinct cells (each ball fits its cell; r may be below R(Y)) raise the sum above π/2	NOT COUNTED (definition, not a claim)
+1094–1099	-	-	text item (not a claim)	midpoint search, six-decimal vectors Y, the quantity R(Y), the acceptance rule; floating point only suggests	NOT COUNTED (program method)
+1101–1115	-	-	text item (not a claim)	Table 3: accepted boxes by cells used, surplus lower bounds	NOT COUNTED (program output)
+1118	FiveZones.Checks	FiveZones.Checks.endSign	definition	The sign of each horizontal pole in each of the three cells	NOT COUNTED (definition, not a claim)
+1118	-	-	text item (not a claim)	the endpoint program: grid, eight-decimal centres, the tests at t = 1, discarded repeats	NOT COUNTED (program method)
+1118–1120	-	-	text item (not a claim)	decimal enclosures of 63/√4033 and arctan(1/63); 2,927/61 rectangles, depth 10, smallest surplus and its rectangle	NOT COUNTED (program output)
+1123–1149	-	-	text item (not a claim)	reproducing the checks: archive, SHA-256 digests, commands, expected output	NOT COUNTED (reproduction steps)
+1153–1161	-	-	text item (not a claim)	bibliography	NOT COUNTED (attribution)
