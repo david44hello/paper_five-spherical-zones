@@ -1,42 +1,35 @@
 # The spherical zone–inradius conjecture holds for a four-parameter family of five zones
 
-Dave Goel · [ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943)
-
-[Read the paper](Goel_Five_Spherical_Zones.pdf) · [LaTeX source](Goel_Five_Spherical_Zones.tex) · [Verification supplement](FiveZones-intervals-v1.zip)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v2` (2026-12-24)  
+**Permanent record:** https://mathpreprints.org/VUBEM.OIWRN  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25600949  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25127861  
+**Hexagon Math:** https://hexagonmath.org/2612.01411
 
 ## Abstract
 
 The spherical zone–inradius conjecture asks whether the total angular width of equatorial bands plus the inradii of all uncovered components is at least a half-turn. We prove the bound for a four-parameter family of five zones leaving six gaps. The poles span four dimensions and every four are independent. Removing only the interiors of the zones leaves ten additional antipodal pairs of isolated points, the maximum possible in this setting. We classify these arrangements by two real parameters and the shape of an acute triangle, then prove the inequality using explicit inscribed balls and rigorous interval bounds.
 
-## Build the manuscript
+## Lean 4 Verification
 
-Run `latexmk -pdf Goel_Five_Spherical_Zones.tex` with a TeX distribution that includes AMS-LaTeX, Latin Modern and TikZ. The source includes all four figures.
+14 of 18 compared statements are proved unconditionally using only Lean's three standard axioms (Lemma 2.1, Proposition 2.2 in three parts, Lemmas 3.2 and 3.3, Proposition 4.1, the interval bound of Appendix A.4, the inequality of Theorem 1.1 for all parameters where neither of the two computer checks below is needed, four statements on the contacts and components in Section 1, and the statement in Section 6 that no uniform positive surplus is possible), and 4 (Theorem 1.1 in two forms, Proposition 3.1, and Proposition 5.1) are proved from explicit computer checks, namely the interval bounds of Appendix A.2 (`Checks.SliceCheck`, for Theorem 1.1 and Proposition 3.1) and Appendix A.3 (`Checks.BandCheck`, for Theorem 1.1 and Proposition 5.1), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Checked with `lake comparator` using `nanoda 0.4.32`. The general spherical zone–inradius conjecture remains open.
 
-## Verify the interval bounds
+Theorem numbers as in version 2 of the paper.
 
-The four programs check the three interval estimates in Sections 3.5, 5.1 and 5.5. Appendix A explains each check. The supplement contains the same [four Python programs and checksum file](certificate_sources/) as the directory in this repository. Use one copy with Python 3, assertions enabled, and the standard library. The upper-band and endpoint programs import the first band program by filename and verify its digest.
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_five-spherical-zones/
 
-In the directory containing this README, run
+## Contents
 
-```sh
-cd certificate_sources &&
-sha256sum -c SHA256SUMS &&
-python3 -I verify_slice.py &&
-python3 -I verify_piece2_interval_cert.py &&
-python3 -I verify_piece2_high_t_cert.py &&
-python3 -I verify_piece2_t1_2d_collar_cert.py
-```
+- `paper/Goel_Five_Spherical_Zones_v2.pdf`: the paper (v2, 25 pages).
+- `paper/Goel_Five_Spherical_Zones_v2.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
+- `certificate_sources/` and `FiveZones-intervals-v1.zip`: interval-arithmetic verification programs and checksum manifest (Appendix A).
+- `SHA256SUMS`: checksums of the files.
 
-Expect four matching file digests, seven `[CERTIFIED]` summaries, no unresolved boxes and exit status zero. For a shorter check, from `certificate_sources` run only the checksum check and the final Python command. This verifies the two-angle comparison in Appendix A.4. The programs print elapsed times for their checks.
+Earlier versions remain available at their tags.
 
-| Verification | Reference run |
-| --- | --- |
-| Two projection branches | 34,834 and 3,400 accepted boxes |
-| Four closed bands | 12,187, 12,601, 9,801 and 43,305 accepted boxes |
-| Two-angle comparison | 2,988 accepted rectangles |
+## License
 
-These counts describe the reference subdivision. Trial centers and split choices can vary with floating-point arithmetic. Only the outward-rounded interval checks certify a box. The paper gives the 24 endpoint comparisons in Section 4.2 and the 32 in Section 4.4 separately. Use the bounds printed in those sections. At each shared node, check both adjacent intervals because the transverse estimate depends on the interval. The seven program summaries cover the interval calculations alone.
-
-## Rights
-
-All rights reserved.
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.

@@ -1,0 +1,30 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "FiveZones.main_theorem_given_two_checks",
+    "FiveZones.main_theorem_components_given_two_checks",
+    "FiveZones.inequality_without_open_checks",
+    "FiveZones.six_components",
+    "FiveZones.isolated_contacts",
+    "FiveZones.tangent_le_ten",
+    "FiveZones.hypotheses_nonvacuous",
+    "FiveZones.lemma_2_1",
+    "FiveZones.prop_2_2",
+    "FiveZones.prop_2_2_converse",
+    "FiveZones.cov_uniq",
+    "FiveZones.prop_3_1",
+    "FiveZones.lemma_3_2",
+    "FiveZones.lemma_3_3",
+    "FiveZones.prop_4_1",
+    "FiveZones.prop_5_1_given_band_check",
+    "FiveZones.no_uniform_surplus",
+    "FiveZones.endpoint_check"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

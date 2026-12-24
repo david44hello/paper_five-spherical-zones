@@ -1,0 +1,230 @@
+version: v0.4
+project:
+  name: >-
+    The spherical zone-inradius conjecture for a family of five zones, given two computer checks
+  description: >-
+    On the unit sphere of a real Euclidean space take five closed zones with unit poles u_i and
+    angular half-widths beta_i in (0, pi/2). The poles span four dimensions and every four of them
+    are linearly independent. A sign vector chooses one side of each zone. Of the sixteen antipodal
+    pairs of sign vectors three are live (some unit vector lies strictly outside all zones on these
+    sides) and ten are tangent (this is possible only with equality). Theorem 1.1 of the source
+    paper: the half-widths plus the inradii of the three live pairs sum to at least pi/2.
+    Equivalently, there are finitely many uncovered components, and the full widths plus all their
+    inradii sum to at least pi. Theorem 1.1 is proved here from two hypotheses that Lean does not
+    prove, the computer checks of Appendix A.2 (Checks.SliceCheck, 38,234 boxes) and Appendix A.3
+    (Checks.BandCheck, 77,894 boxes) of the paper. Programs of the paper carry them out with
+    interval arithmetic. Four of the eighteen compared theorems need one or both of them: the two
+    forms of Theorem 1.1, Proposition 3.1 (check A.2) and Proposition 5.1 (check A.3). The other
+    fourteen have no such hypothesis. They are the inequality for all parameters except 1/10 < alpha
+    < 7/20 with t > 1/1600 and alpha <= 1/10 with 13/25 < t < 63/64, the third computer check of the
+    paper (Appendix A.4), the six components and the isolated contact points, the bound of ten
+    tangent pairs, an example, Lemma 2.1, Proposition 2.2 with its converse and the uniqueness of
+    the parameters, which classify the arrangements by two real parameters alpha, t and an acute
+    triangle up to similarity, Lemmas 3.2 and 3.3, Proposition 4.1, and that no constant larger than
+    pi/2 is possible. The general conjecture remains open.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG]
+  msc2020: ["52C17", "52C35"]
+sources:
+- title: >-
+    The spherical zone–inradius conjecture holds for a four-parameter family of five zones
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25127861
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25127861
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25127861 is the concept DOI for all versions, and
+    10.5281/zenodo.25127862 is version 1.00 of December 2026. The compared statements follow its
+    numbers. The file FiveZones-intervals-v1.zip of its Zenodo record has the programs of the
+    computer checks. The checks A.2 and A.3 are hypotheses here, the check A.4 is proved.
+- title: "The spherical zone–inradius conjecture holds for up to four zones"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25108766
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25108766
+  relationship: other
+  note: >-
+    The earlier paper by the same author. Its Lean library is part of this package as SphericalZones
+    and proves the four-zone theorem and the two-pair theorem, which Lemma 3.2 uses. They are not
+    compared here.
+- title: "On separability in discrete geometry"
+  authors: ["Károly Bezdek", "Zsolt Lángi"]
+  id: arXiv:2407.20169v2
+  type: paper
+  location: https://arxiv.org/abs/2407.20169v2
+  relationship: background
+  note: "Section 2.3, Conjecture 2: the full widths and all component inradii add up to at least pi."
+- title: "A cap covering theorem"
+  authors: ["Alexandr Polyanskii"]
+  id: arXiv:2006.02192v2
+  type: paper
+  location: https://arxiv.org/abs/2006.02192v2
+  relationship: background
+  note: >-
+    Page 5, Conjecture 8 states the problem, credits it to Maxim Didid and prints the bound 2 pi.
+    One zone already gives pi.
+- title: "Proof of László Fejes Tóth’s zone conjecture"
+  authors: ["Zilin Jiang", "Alexandr Polyanskii"]
+  id: 10.1007/s00039-017-0427-6
+  type: paper
+  location: https://doi.org/10.1007/s00039-017-0427-6
+  relationship: background
+  note: "The case in which the zones cover the sphere. Not used in the proofs."
+related_formalizations:
+- id: https://github.com/david44hello/paper_spherical-zone-inradius/tree/1719fb797371e13cd451789fb009c63b5db35dd6/lean
+  relationship: builds-on
+  note: >-
+    The Lean library SphericalZones of the earlier paper on up to four zones (tag v2.01, registry
+    entry PALOMAR-2026-12-14-000031). It is part of this package with the same statements and
+    proofs. Its definitions of zones, components and inradii now stand in FiveZones/Defs/All.lean,
+    together with the other definitions of the compared statements.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Five spherical zones of rank four: the zone-inradius bound, given two computer checks
+  abstract: >-
+    The spherical zone-inradius conjecture says that the angular widths of closed zones on a sphere
+    and the inradii of all uncovered components add up to at least pi. Lean 4 proofs for a paper
+    that settles a four-parameter family of five zones with six gaps. The theorem on this family is
+    proved from two hypotheses, two interval computations of the paper (Appendix A.2 and A.3) that
+    are not proved in Lean. The third computation of the paper is proved in Lean, with exact
+    rational arithmetic and a cover by 2,988 rectangles. Without a computer check as hypothesis,
+    Lean proves the inequality on a part of the family, the classification of the family by two real
+    parameters and an acute triangle up to similarity, the number of components, the isolated
+    contact points, a comparison with four zones, a bound for planks in a ball, and the case of two
+    equal balls. The proofs use Mathlib and the included library of the earlier paper on up to four
+    zones. The general conjecture remains open.
+status:
+  scope: >-
+    The eighteen compared theorems state Theorem 1.1 in two forms and for the parameters that need
+    no open check, Lemmas 2.1, 3.2 and 3.3, Propositions 2.2 (with its converse and the uniqueness
+    of the parameters), 3.1, 4.1 and 5.1, the computer check of Appendix A.4, four statements of
+    Section 1 and one of Section 6. The computer check of Appendix A.2 is a hypothesis of Theorem
+    1.1 and Proposition 3.1, and that of Appendix A.3 is a hypothesis of Theorem 1.1 and Proposition
+    5.1. The library proves 111 further theorems on sentences of the paper and steps of its proofs,
+    which are not compared. Five of them have the check of Appendix A.2 or A.3 among their
+    hypotheses. CLAIM_MAP.tsv lists all of them and the sentences without a Lean declaration. One
+    claim of the text, the number of degrees of freedom of five poles up to rotation, is not
+    formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    (1) The computer checks are stated for all real parameters in their ranges. The boxes, the ball
+    centers for each box and the interval arithmetic of the programs do not appear in the
+    statements. (2) The paper proves Theorem 1.1 with three computer checks. Here the check of
+    Appendix A.4 is proved, and only A.2 and A.3 are hypotheses. (3) The zones lie on the unit
+    sphere of R^d for any d, and the span of the poles has dimension four. (4) One sign vector
+    represents each antipodal pair, the one with first sign plus. The paper takes the one with at
+    most two minus signs. The counts and the sums are the same. (5) Walls 1 to 5 of the paper have
+    the indices 0 to 4. (6) Proposition 2.2 gives a linear isometric embedding of R^4, a relabelling
+    and signs. (7) Proposition 4.1 is proved with other subintervals than the printed ones.
+    AUDIT_NOTES.md describes this.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "The statements were compared with the paper, and the proofs were checked with Lean's kernel and lake comparator."
+alignment:
+  namespace: FiveZones
+  statements:
+  - source: "Theorem 1.1. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. Then the half-widths plus the inradii of the three live pairs sum to at least π/2. Hypotheses: the computer checks of Appendix A.2 (SliceCheck) and A.3 (BandCheck), which are not proved in Lean."
+    lean: FiveZones.main_theorem_given_two_checks
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, doubled. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. Then the complement of the zones has finitely many components, and the full widths plus the inradii of all components sum to at least π. Hypotheses: the computer checks of Appendix A.2 (SliceCheck) and A.3 (BandCheck), which are not proved in Lean."
+    lean: FiveZones.main_theorem_components_given_two_checks
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 where no open check is needed. Inequality (1.1) holds for the arrangements (2.2), (2.3) with admissible parameters, if α ≥ 7/20, or α ≥ 1/10 and t ≤ 1/1600, or α ≤ 1/10 and t ≤ 13/25, or t ≥ 63/64. No computer check is a hypothesis."
+    lean: FiveZones.inequality_without_open_checks
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. Then the complement of the zones has exactly six components."
+    lean: FiveZones.six_components
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. If only the interiors of the zones are removed from the sphere, there remain the closures of the live cells and twenty isolated points, in antipodal pairs."
+    lean: FiveZones.isolated_contacts
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1. For five zones with half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live sign pairs, at most ten sign pairs are tangent."
+    lean: FiveZones.tangent_le_ten
+    module: RegistryChallenge
+    status: proved
+  - source: "The conditions on the zones in Theorem 1.1 can be met with half-widths that sum to less than π/2."
+    lean: FiveZones.hypotheses_nonvacuous
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 2.1. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. After relabelling and changing signs, the scaled poles u_i / sin β_i have a linear dependence with positive coefficients, the absent pairs are B₁, Z, B₂, and the live pairs are C₃₄, C₃₅, C₄₅. (Walls 1 to 5 have the indices 0 to 4.)"
+    lean: FiveZones.lemma_2_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 2.2. Let five zones have half-widths 0 < β_i < π/2 and unit poles of rank four, every four of them linearly independent, with three live and ten tangent sign pairs. Up to an isometry, a relabelling and changes of sign, it is the arrangement (2.2), (2.3) for admissible parameters α, t and an acute triangle."
+    lean: FiveZones.prop_2_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 2.2, the converse. For admissible parameters the arrangement (2.2), (2.3) meets the conditions on the zones in Theorem 1.1, its absent pairs are B₁, Z, B₂, and its live pairs are C₃₄, C₃₅, C₄₅."
+    lean: FiveZones.prop_2_2_converse
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 2.2, the parameters are unique. If the arrangements of two admissible parameter points agree up to an isometry, a relabelling and changes of sign, then α and t are the same, and the angles are the same up to order."
+    lean: FiveZones.cov_uniq
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.1. Inequality (1.1) holds for the arrangements (2.2), (2.3) with admissible parameters and α ≥ 1/10. Hypothesis: the computer check of Appendix A.2 (SliceCheck), which is not proved in Lean."
+    lean: FiveZones.prop_3_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3.2, for the arrangements (2.2), (2.3) with admissible parameters and half-widths that sum to π/2 - L with L > 0. Let m be a unit vector in the distinguished plane with u₁·m, u₂·m > 0. Let q_i = u_i·m for the distinguished poles, and for the horizontal ones let q_i be the length of the projection of u_i to the horizontal plane plus ℝm. If q_i ≥ sin(β_i + L) for all i, and max(b'₁, b'₂) + Σ b'_h ≤ Σ β_i for b'_i = arcsin(sin(β_i + L)/q_i) - L, then (1.1) holds."
+    lean: FiveZones.lemma_3_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 3.3. Let m ≥ 1. Take the closed ball of radius R > 0 around the origin of ℝ^m and finitely many planks |f_i·y - c_i| ≤ w_i with unit normals and w_i ≥ 0. Then R is at most the largest |Σ η_i w_i f_i| over all signs η, plus the sum over all η of the inradii of the regions η_i (f_i·y - c_i) ≥ w_i in the ball."
+    lean: FiveZones.lemma_3_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4.1, for the arrangements (2.2), (2.3) with admissible parameters, α ≤ 1/10, t ≤ 13/25 and half-widths that sum to π/2 - L with L > 0. Let h be a widest horizontal wall. For each of the other two horizontal walls, the cell that is positive on both distinguished walls and, of the horizontal walls, only on this one contains a ball of radius larger than L/2."
+    lean: FiveZones.prop_4_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 5.1. Inequality (1.1) holds for the arrangements (2.2), (2.3) with admissible parameters and t ≥ 13/25. Hypothesis: the computer check of Appendix A.3 (BandCheck), which is not proved in Lean."
+    lean: FiveZones.prop_5_1_given_band_check
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 6. No constant larger than π/2 is possible in (1.1): for each ε > 0 there are admissible parameters for which the half-widths plus the inradii of the three live pairs sum to less than π/2 + ε."
+    lean: FiveZones.no_uniform_surplus
+    module: RegistryChallenge
+    status: proved
+  - source: "Appendix A.4, proved in Lean: at every point of [1/8, 1] × [1/32, 1] the endpoint test holds."
+    lean: FiveZones.endpoint_check
+    module: RegistryChallenge
+    status: proved
