@@ -1,9 +1,21 @@
+<!-- LIVE-LINKS-START -->
+**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
+
+All main theorems of the paper are proved, given named external computer checks (listed below; zero custom Lean axioms).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda | a second proof checker, written independently, agrees with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_five-spherical-zones/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_five-spherical-zones/
 
-<!-- LIVE-LINKS-START -->
-<!-- LIVE-LINKS-END -->
 
 Theorem numbers as in version 2 of the paper.
 
