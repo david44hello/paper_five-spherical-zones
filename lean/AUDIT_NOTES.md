@@ -1,8 +1,9 @@
 # Reading the claim map
 
 The source is *The spherical zone–inradius conjecture holds for a four-parameter
-family of five zones*, version 1.00. The first column of
-[CLAIM_MAP.tsv](CLAIM_MAP.tsv) gives line ranges in its TeX source
+family of five zones* (concept DOI 10.5281/zenodo.25127861; theorem numbers are
+the same in version 1.00 and version 2). The first column of
+[CLAIM_MAP.tsv](CLAIM_MAP.tsv) gives line ranges in the version 1.00 TeX source
 `Goel_Five_Spherical_Zones.tex`. Each row points to a Lean module and a
 declaration, or, for a text item, has `-` in both columns. The 18 rows marked `compared` come first. They are the
 theorems of [RegistryChallenge.lean](RegistryChallenge.lean). The rows marked `row` are the paper's other claims,

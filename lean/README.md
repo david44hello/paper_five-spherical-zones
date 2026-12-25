@@ -1,21 +1,9 @@
-<!-- LIVE-LINKS-START -->
-**Checked by two separate proof checkers: Lean 4 and nanoda. Statements compared with Comparator.**
-
-All main theorems of the paper are proved, given named external computer checks (listed below; zero custom Lean axioms).
-
-| Check | What it tells the reader | Result |
-|---|---|---|
-| Lean 4 | every step of the proofs is correct | passed |
-| nanoda | a second proof checker, written independently, agrees with Lean | passed |
-| Comparator | the theorems that are proved are exactly the ones we state | passed |
-
-Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_five-spherical-zones/
-<!-- LIVE-LINKS-END -->
-
 # Lean 4 formalization
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_five-spherical-zones/
 
+<!-- LIVE-LINKS-START -->
+<!-- LIVE-LINKS-END -->
 
 Theorem numbers as in version 2 of the paper.
 
@@ -23,7 +11,7 @@ Lean 4 source: https://github.com/david44hello/paper_five-spherical-zones/tree/m
 
 The paper is named on the [front page of this repository](../README.md).
 
-14 of 18 compared statements are proved unconditionally using only Lean's three standard axioms (Lemma 2.1, Proposition 2.2 in three parts, Lemmas 3.2 and 3.3, Proposition 4.1, the interval bound of Appendix A.4, the inequality of Theorem 1.1 for all parameters where neither of the two computer checks below is needed, four statements on the contacts and components in Section 1, and the statement in Section 6 that no uniform positive surplus is possible), and 4 (Theorem 1.1 in two forms, Proposition 3.1, and Proposition 5.1) are proved from explicit computer checks, namely the interval bounds of Appendix A.2 (`Checks.SliceCheck`, for Theorem 1.1 and Proposition 3.1) and Appendix A.3 (`Checks.BandCheck`, for Theorem 1.1 and Proposition 5.1), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Checked with `lake comparator` using `nanoda 0.4.32`. The general spherical zone–inradius conjecture remains open.
+14 of 18 compared statements are proved unconditionally using only Lean's three standard axioms (Lemma 2.1, Proposition 2.2 in three parts, Lemmas 3.2 and 3.3, Proposition 4.1, the interval bound of Appendix A.4, the inequality of Theorem 1.1 for all parameters where neither of the two computer checks below is needed, four statements on the hypotheses, contacts, and components in Section 1, and the statement in Section 6 that no uniform positive surplus is possible), and 4 (Theorem 1.1 in two forms, Proposition 3.1, and Proposition 5.1) are proved from explicit computer checks, namely the interval bounds of Appendix A.2 (`Checks.SliceCheck`, for Theorem 1.1 and Proposition 3.1) and Appendix A.3 (`Checks.BandCheck`, for Theorem 1.1 and Proposition 5.1), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Checked with `lake comparator` using `nanoda 0.4.32`. The general spherical zone–inradius conjecture remains open.
 
 ## The compared theorems
 
@@ -81,7 +69,7 @@ export PATH="$(lean --print-prefix)/bin:$PATH"
 lake comparator --config=comparator.json
 ```
 
-It ends with `Your solution is okay!`. The `export` line puts `nanoda_bin`, a checker that comes with Lean, on the `PATH`. `lake comparator` also needs `bubblewrap`.
+It ends with `Your solution is okay!`. The `export` line puts `nanoda_bin` on the `PATH`. `lake comparator` also needs `bubblewrap`.
 
 `bash scripts/kernel_replay.sh` replays both libraries with Lean's kernel and gives one export of them to six checkers. It is a longer, separate check.
 
