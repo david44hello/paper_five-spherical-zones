@@ -23,6 +23,7 @@
 \keywords{spherical zone, inradius, spherical covering, interval arithmetic}
 \begin{document}
 \maketitle
+\thispagestyle{empty}
 \begin{center}
 \vspace{-1.0\baselineskip}
 \footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25127862}{December 11, 2026}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/VUBEM.OIWRN}{mathpreprints.org/VUBEM.OIWRN}
@@ -34,8 +35,10 @@ least a half-turn. We prove the bound for a four-parameter family of five zones 
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/VUBEM.OIWRN}{mathpreprints.org/VUBEM.OIWRN} and \href{https://github.com/david44hello/paper_five-spherical-zones/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
-\item \textbf{2026-12-12, 15:02 UTC} --- v1.00: \href{https://doi.org/10.5281/zenodo.25127862}{doi:10.5281/zenodo.25127862} (latest \href{https://doi.org/10.5281/zenodo.25127861}{25127861}) \textperiodcentered{} \href{https://github.com/david44hello/paper_five-spherical-zones/tree/v1.00}{GitHub v1.00} \textperiodcentered{} \href{https://hexagonmath.org/2612.01411}{Hexagon~2612.01411}
-\item \textbf{2026-12-24, 12:42 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25600949}{doi:10.5281/zenodo.25600949} \textperiodcentered{} \href{https://github.com/david44hello/paper_five-spherical-zones/tree/v2}{GitHub v2}
+\item \textbf{2026-12-12, 15:02 UTC} --- This paper, v1.00: \href{https://doi.org/10.5281/zenodo.25127862}{doi:10.5281/zenodo.25127862} (latest \href{https://doi.org/10.5281/zenodo.25127861}{25127861}) \textperiodcentered{} \href{https://github.com/david44hello/paper_five-spherical-zones/tree/v1.00}{GitHub v1.00} \textperiodcentered{} \href{https://hexagonmath.org/2612.01411}{Hexagon~2612.01411}
+\item \textbf{2026-12-24, 12:42 UTC} --- This paper, v2: \href{https://doi.org/10.5281/zenodo.25600949}{doi:10.5281/zenodo.25600949} \textperiodcentered{} \href{https://github.com/david44hello/paper_five-spherical-zones/tree/v2}{GitHub v2}
+\item \textbf{2026-12-27, 18:50 UTC} --- Ian D'Ambrosio, \href{https://zenodo.org/records/25695255}{zenodo.25695255} \textperiodcentered{} \href{https://hexagonmath.org/2612.09548}{Hexagon~2612.09548}
+\item \textbf{2026-12-28, 02:35 UTC} --- This paper, v3: \href{https://doi.org/10.5281/zenodo.25702821}{doi:10.5281/zenodo.25702821} \textperiodcentered{} \href{https://github.com/david44hello/paper_five-spherical-zones/tree/v3}{GitHub v3}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_five-spherical-zones/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -175,7 +178,7 @@ In Figure~\ref{fig:scope} and Table~\ref{tab:scope} we count one gap per antipod
 \end{equation}
 Indeed $\arcsin(\epsilon_i u_i\cdot x)$ is the signed latitude from the equator on side $\epsilon_i$.
 
-\clearpage
+Following the December~12 release of this paper on Zenodo (see Footnote~1 for the dates), Ian D'Ambrosio posted a preprint~\cite{DAmbrosio} proving the general spherical zone--inradius conjecture and classifying all cases of equality. Our initial version classified this maximal-contact five-zone family, proved the bound for every member, and proposed a five-zone equality criterion; his preprint proves the unrestricted inequality for any number of zones and settles equality. Specifically, Theorem~A of~\cite{DAmbrosio} establishes the inequality for all $n\ge1$ and all half-widths $0\le\beta_i\le\pi/2$, and Theorem~B characterizes equality even when some zones have zero width. These results subsume Theorem~\ref{thm:main} and resolve Conjecture~\ref{conj:five} (cited in~\cite{DAmbrosio} as Conjecture~6.2). The present paper keeps its explicit geometric classification of this family through three parallel similar acute contact triangles (Section~\ref{sec:class}), its explicit inscribed-ball constructions, and the structural limits of Section~\ref{sec:discussion}.
 \section{How the ten contacts determine the zones}\label{sec:class}
 By \eqref{eq:test}, the signed clearance for a choice of signs is
 \[
@@ -1162,6 +1165,7 @@ Check for four matching digests, seven \texttt{[CERTIFIED]} summaries, no unreso
 \bibitem{Ambrus} G.~Ambrus, \emph{A generalization of Bang's lemma}, \href{https://arxiv.org/abs/2201.08823v4}{arXiv:2201.08823v4} (2022).
 \bibitem{Bang} T.~Bang, \emph{A solution of the \textquotedblleft plank problem\textquotedblright}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993. \href{https://doi.org/10.1090/S0002-9939-1951-0046672-4}{doi:10.1090/S0002-9939-1951-0046672-4}
 \bibitem{BL} K.~Bezdek and Z.~L\'angi, \emph{On separability in discrete geometry}, \href{https://arxiv.org/abs/2407.20169v2}{arXiv:2407.20169v2} (2024, revised 12 January 2025).
+\bibitem{DAmbrosio} I.~D'Ambrosio, \emph{The spherical zone--inradius conjecture for arbitrary widths and its equality cases}, preprint (27 December 2026). \href{https://zenodo.org/records/25695255}{Zenodo 25695255} and \href{https://hexagonmath.org/2612.09548}{Hexagon 2612.09548}
 \bibitem{A} D.~Goel, \emph{The spherical zone--inradius conjecture holds for up to four zones}, preprint, version 1.00 (11 December 2026). \href{https://hexagonmath.org/2612.01316}{Hexagon 2612.01316} and \href{https://doi.org/10.5281/zenodo.25108767}{doi:10.5281/zenodo.25108767}
 \bibitem{JP} Z.~Jiang and A.~Polyanskii, \emph{Proof of L\'aszl\'o Fejes T\'oth's zone conjecture}, Geom. Funct. Anal. \textbf{27} (2017), 1367--1377. \href{https://arxiv.org/abs/1703.10550}{arXiv:1703.10550}
 \bibitem{Kadets} V.~Kadets, \emph{Coverings by convex bodies and inscribed balls}, Proc. Amer. Math. Soc. \textbf{133} (2005), 1491--1495. \href{https://arxiv.org/abs/math/0312133}{arXiv:math/0312133}
